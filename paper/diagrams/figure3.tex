@@ -1,0 +1,50 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,amsmath,amssymb,graphicx,tikz}
+\usetikzlibrary{arrows.meta,fit,positioning,calc}
+\definecolor{fblue}{HTML}{0F4D92}
+\definecolor{fbluelight}{HTML}{3775BA}
+\definecolor{fneutral}{HTML}{CFCECE}
+\definecolor{fneutraldark}{HTML}{4D4D4D}
+\definecolor{fgreen}{HTML}{AADCA9}
+\definecolor{fredstrong}{HTML}{B64342}
+\definecolor{fteal}{HTML}{42949E}
+\definecolor{fviolet}{HTML}{9A4D8E}
+
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\refh}{H_{\mathrm{ref}}}
+
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,
+    dot/.style={circle, fill=fneutraldark, inner sep=1.1pt},
+    fin/.style={draw=fneutraldark, rounded corners, fill=fgreen!60, inner sep=2pt},
+    path/.style={thick, fblue!75}]
+  \node[draw=fneutraldark, circle, fill=fneutral!45, inner sep=1.5pt] (x0) at (0,0) {$x_0$};
+  \node[fin] (f1) at (3.6,1.35)  {$s_f^{(1)}$};
+  \node[fin] (f2) at (3.6,0.45)  {$s_f^{(2)}$};
+  \node[fin] (f3) at (3.6,-0.45) {$s_f^{(3)}$};
+  \node[fin] (f4) at (3.6,-1.35) {$s_f^{(4)}$};
+  \draw[path] (x0) -- (0.9,0.4) node[dot]{} -- (1.8,0.7) node[dot]{} -- (2.7,1.2) node[dot]{} -- (f1);
+  \draw[path] (0.9,0.4) -- (1.8,0.2) node[dot]{} -- (2.7,0.5) node[dot]{} -- (f2);
+  \draw[path] (x0) -- (0.9,-0.5) node[dot]{} -- (1.8,-0.3) node[dot]{} -- (2.7,-0.5) node[dot]{} -- (f3);
+  \draw[path] (0.9,-0.5) -- (1.8,-1.1) node[dot]{} -- (2.7,-1.3) node[dot]{} -- (f4);
+  \node[draw=fneutraldark, dashed, rounded corners, inner sep=2pt] (u) at (1.8,-2.05) {$s^\star$};
+  \draw[thick, dashed, fredstrong] (0.9,-0.5) -- node[pos=0.55]{$\times$} (u);
+  \node[anchor=west, fneutraldark, align=left] at (2.2,-2.05) {needs action outside $\Sigma_H$:\\unreachable for every model};
+  \foreach \f/\p/\q in {f1/0.4/1.0, f2/0.3/0.7, f3/0.2/0.7, f4/0.1/0.2}
+    \node[anchor=west] at ($(\f.east)+(0.08,0)$) {$\Prob=\p$, $Q=\q$};
+  \begin{scope}[shift={(7.4,-1.4)}, x=3.0cm, y=3.8cm]
+    \draw[->] (0,0) -- (1.12,0) node[right] {$q$};
+    \draw[->] (0,0) -- (0,0.62);
+    \foreach \x/\y in {0.2/0.1, 0.7/0.5, 1.0/0.4}
+      \fill[fbluelight!60, draw=fblue] (\x-0.03,0) rectangle (\x+0.03,\y);
+    \foreach \x in {0.2,0.7,1.0} \node[below] at (\x,0) {\x};
+    \node[above, align=center] at (0.55,0.62) {quality distribution of $Q_H$};
+  \end{scope}
+  \node[above, align=center] at (1.8,1.55) {trajectories from $x_0$ under $\pi_M,\kappa_H,\kappa_T,\upsilon_H$};
+\end{tikzpicture}
+\end{document}

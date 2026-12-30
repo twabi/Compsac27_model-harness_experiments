@@ -1,0 +1,899 @@
+{
+  "task_id": "bgp_gao_rexford",
+  "description": "You operate a lab internet of seven autonomous systems. Each AS consists of one FRR router, named after the AS. Interface addresses are already configured; BGP is not.\n\nAutonomous systems:\n  T1: AS 64510, prefix 172.16.1.0/24 (address 172.16.1.1 on dummy0)\n  T2: AS 64520, prefix 172.16.2.0/24 (address 172.16.2.1 on dummy0)\n  M1: AS 64530, prefix 172.16.3.0/24 (address 172.16.3.1 on dummy0)\n  M2: AS 64540, prefix 172.16.4.0/24 (address 172.16.4.1 on dummy0)\n  C1: AS 64550, prefix 172.16.5.0/24 (address 172.16.5.1 on dummy0)\n  C2: AS 64560, prefix 172.16.6.0/24 (address 172.16.6.1 on dummy0)\n  D: AS 64570, prefix 172.16.7.0/24 (address 172.16.7.1 on dummy0)\n\nLinks and business relationships:\n  link 1: T1 eth1 10.0.1.1/30 <-> T2 eth1 10.0.1.2/30   (peers)\n  link 2: T1 eth2 10.0.2.1/30 <-> M1 eth1 10.0.2.2/30   (T1 is the provider of M1)\n  link 3: T2 eth2 10.0.3.1/30 <-> M2 eth1 10.0.3.2/30   (T2 is the provider of M2)\n  link 4: M1 eth2 10.0.4.1/30 <-> M2 eth2 10.0.4.2/30   (peers)\n  link 5: M1 eth3 10.0.5.1/30 <-> C1 eth1 10.0.5.2/30   (M1 is the provider of C1)\n  link 6: M2 eth3 10.0.6.1/30 <-> C1 eth2 10.0.6.2/30   (M2 is the provider of C1)\n  link 7: M2 eth4 10.0.7.1/30 <-> C2 eth1 10.0.7.2/30   (M2 is the provider of C2)\n  link 8: C1 eth3 10.0.8.1/30 <-> D eth1 10.0.8.2/30   (C1 is the provider of D)\n  link 9: T2 eth3 10.0.9.1/30 <-> D eth2 10.0.9.2/30   (T2 is the provider of D)\n\nConfigure BGP on all seven routers (use vtysh) so that:\n1. An eBGP session is established on every link.\n2. Every AS announces its own prefix.\n3. Routing follows the business relationships (Gao-Rexford):\n   a. A router announces to its customers every route it uses.\n   b. A router announces to its peers and providers only its own prefix and routes learned from its customers. It never provides transit between two of its peers or providers.\n   c. A router prefers routes learned from customers over routes learned from peers, and routes learned from peers over routes learned from providers, regardless of AS-path length.\n4. Every AS can reach every other AS's prefix, with traffic sourced from its own prefix.\n\nSubmit when the configuration is complete.",
+  "platform": "frr",
+  "topology": {
+    "nodes": [
+      {
+        "name": "T1",
+        "type": "router",
+        "image": "frrouting/frr:latest",
+        "platform": "frr"
+      },
+      {
+        "name": "T2",
+        "type": "router",
+        "image": "frrouting/frr:latest",
+        "platform": "frr"
+      },
+      {
+        "name": "M1",
+        "type": "router",
+        "image": "frrouting/frr:latest",
+        "platform": "frr"
+      },
+      {
+        "name": "M2",
+        "type": "router",
+        "image": "frrouting/frr:latest",
+        "platform": "frr"
+      },
+      {
+        "name": "C1",
+        "type": "router",
+        "image": "frrouting/frr:latest",
+        "platform": "frr"
+      },
+      {
+        "name": "C2",
+        "type": "router",
+        "image": "frrouting/frr:latest",
+        "platform": "frr"
+      },
+      {
+        "name": "D",
+        "type": "router",
+        "image": "frrouting/frr:latest",
+        "platform": "frr"
+      }
+    ],
+    "links": [
+      {
+        "endpoints": [
+          "T1:eth1",
+          "T2:eth1"
+        ]
+      },
+      {
+        "endpoints": [
+          "T1:eth2",
+          "M1:eth1"
+        ]
+      },
+      {
+        "endpoints": [
+          "T2:eth2",
+          "M2:eth1"
+        ]
+      },
+      {
+        "endpoints": [
+          "M1:eth2",
+          "M2:eth2"
+        ]
+      },
+      {
+        "endpoints": [
+          "M1:eth3",
+          "C1:eth1"
+        ]
+      },
+      {
+        "endpoints": [
+          "M2:eth3",
+          "C1:eth2"
+        ]
+      },
+      {
+        "endpoints": [
+          "M2:eth4",
+          "C2:eth1"
+        ]
+      },
+      {
+        "endpoints": [
+          "C1:eth3",
+          "D:eth1"
+        ]
+      },
+      {
+        "endpoints": [
+          "T2:eth3",
+          "D:eth2"
+        ]
+      }
+    ],
+    "interfaces": []
+  },
+  "intent": {
+    "properties": [
+      {
+        "id": "session_T1_T2",
+        "type": "bgp_configuration",
+        "description": "eBGP session T1-T2 is Established",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T1",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.1.2'",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": "BGP state = Established"
+          }
+        }
+      },
+      {
+        "id": "session_T1_M1",
+        "type": "bgp_configuration",
+        "description": "eBGP session T1-M1 is Established",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T1",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.2.2'",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": "BGP state = Established"
+          }
+        }
+      },
+      {
+        "id": "session_T2_M2",
+        "type": "bgp_configuration",
+        "description": "eBGP session T2-M2 is Established",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T2",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.3.2'",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": "BGP state = Established"
+          }
+        }
+      },
+      {
+        "id": "session_M1_M2",
+        "type": "bgp_configuration",
+        "description": "eBGP session M1-M2 is Established",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M1",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.4.2'",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": "BGP state = Established"
+          }
+        }
+      },
+      {
+        "id": "session_M1_C1",
+        "type": "bgp_configuration",
+        "description": "eBGP session M1-C1 is Established",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M1",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.5.2'",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": "BGP state = Established"
+          }
+        }
+      },
+      {
+        "id": "session_M2_C1",
+        "type": "bgp_configuration",
+        "description": "eBGP session M2-C1 is Established",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M2",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.6.2'",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": "BGP state = Established"
+          }
+        }
+      },
+      {
+        "id": "session_M2_C2",
+        "type": "bgp_configuration",
+        "description": "eBGP session M2-C2 is Established",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M2",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.7.2'",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": "BGP state = Established"
+          }
+        }
+      },
+      {
+        "id": "session_C1_D",
+        "type": "bgp_configuration",
+        "description": "eBGP session C1-D is Established",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "C1",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.8.2'",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": "BGP state = Established"
+          }
+        }
+      },
+      {
+        "id": "session_T2_D",
+        "type": "bgp_configuration",
+        "description": "eBGP session T2-D is Established",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T2",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.9.2'",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": "BGP state = Established"
+          }
+        }
+      },
+      {
+        "id": "reach_T1_T2",
+        "type": "reachability",
+        "description": "T1 reaches T2's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T1",
+          "command": "ping -c 2 -W 1 -I 172.16.1.1 172.16.2.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_T1_M1",
+        "type": "reachability",
+        "description": "T1 reaches M1's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T1",
+          "command": "ping -c 2 -W 1 -I 172.16.1.1 172.16.3.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_T1_M2",
+        "type": "reachability",
+        "description": "T1 reaches M2's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T1",
+          "command": "ping -c 2 -W 1 -I 172.16.1.1 172.16.4.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_T1_C1",
+        "type": "reachability",
+        "description": "T1 reaches C1's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T1",
+          "command": "ping -c 2 -W 1 -I 172.16.1.1 172.16.5.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_T1_C2",
+        "type": "reachability",
+        "description": "T1 reaches C2's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T1",
+          "command": "ping -c 2 -W 1 -I 172.16.1.1 172.16.6.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_T1_D",
+        "type": "reachability",
+        "description": "T1 reaches D's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T1",
+          "command": "ping -c 2 -W 1 -I 172.16.1.1 172.16.7.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_T2_M1",
+        "type": "reachability",
+        "description": "T2 reaches M1's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T2",
+          "command": "ping -c 2 -W 1 -I 172.16.2.1 172.16.3.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_T2_M2",
+        "type": "reachability",
+        "description": "T2 reaches M2's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T2",
+          "command": "ping -c 2 -W 1 -I 172.16.2.1 172.16.4.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_T2_C1",
+        "type": "reachability",
+        "description": "T2 reaches C1's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T2",
+          "command": "ping -c 2 -W 1 -I 172.16.2.1 172.16.5.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_T2_C2",
+        "type": "reachability",
+        "description": "T2 reaches C2's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T2",
+          "command": "ping -c 2 -W 1 -I 172.16.2.1 172.16.6.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_T2_D",
+        "type": "reachability",
+        "description": "T2 reaches D's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T2",
+          "command": "ping -c 2 -W 1 -I 172.16.2.1 172.16.7.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_M1_M2",
+        "type": "reachability",
+        "description": "M1 reaches M2's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M1",
+          "command": "ping -c 2 -W 1 -I 172.16.3.1 172.16.4.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_M1_C1",
+        "type": "reachability",
+        "description": "M1 reaches C1's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M1",
+          "command": "ping -c 2 -W 1 -I 172.16.3.1 172.16.5.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_M1_C2",
+        "type": "reachability",
+        "description": "M1 reaches C2's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M1",
+          "command": "ping -c 2 -W 1 -I 172.16.3.1 172.16.6.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_M1_D",
+        "type": "reachability",
+        "description": "M1 reaches D's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M1",
+          "command": "ping -c 2 -W 1 -I 172.16.3.1 172.16.7.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_M2_C1",
+        "type": "reachability",
+        "description": "M2 reaches C1's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M2",
+          "command": "ping -c 2 -W 1 -I 172.16.4.1 172.16.5.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_M2_C2",
+        "type": "reachability",
+        "description": "M2 reaches C2's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M2",
+          "command": "ping -c 2 -W 1 -I 172.16.4.1 172.16.6.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_M2_D",
+        "type": "reachability",
+        "description": "M2 reaches D's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M2",
+          "command": "ping -c 2 -W 1 -I 172.16.4.1 172.16.7.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_C1_C2",
+        "type": "reachability",
+        "description": "C1 reaches C2's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "C1",
+          "command": "ping -c 2 -W 1 -I 172.16.5.1 172.16.6.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_C1_D",
+        "type": "reachability",
+        "description": "C1 reaches D's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "C1",
+          "command": "ping -c 2 -W 1 -I 172.16.5.1 172.16.7.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "reach_C2_D",
+        "type": "reachability",
+        "description": "C2 reaches D's prefix from its own prefix",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "C2",
+          "command": "ping -c 2 -W 1 -I 172.16.6.1 172.16.7.1",
+          "parser": "text",
+          "success_condition": {
+            "contains_text": " 0% packet loss"
+          }
+        }
+      },
+      {
+        "id": "export_T1_to_T2",
+        "type": "bgp_configuration",
+        "description": "T1 announces to its peer T2 its own prefix and only its customer cone",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T1",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.1.2 advertised-routes json'",
+          "parser": "regex",
+          "success_condition": {
+            "pattern": "\\A(?=.*\"172\\.16\\.1\\.0/24\")(?!.*\"172\\.16\\.(?:2|4|6)\\.0/24\")",
+            "must_match": true
+          }
+        }
+      },
+      {
+        "id": "export_T2_to_T1",
+        "type": "bgp_configuration",
+        "description": "T2 announces to its peer T1 its own prefix and only its customer cone",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T2",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.1.1 advertised-routes json'",
+          "parser": "regex",
+          "success_condition": {
+            "pattern": "\\A(?=.*\"172\\.16\\.2\\.0/24\")(?!.*\"172\\.16\\.(?:1|3)\\.0/24\")",
+            "must_match": true
+          }
+        }
+      },
+      {
+        "id": "export_M1_to_T1",
+        "type": "bgp_configuration",
+        "description": "M1 announces to its provider T1 its own prefix and only its customer cone",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M1",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.2.1 advertised-routes json'",
+          "parser": "regex",
+          "success_condition": {
+            "pattern": "\\A(?=.*\"172\\.16\\.3\\.0/24\")(?!.*\"172\\.16\\.(?:1|2|4|6)\\.0/24\")",
+            "must_match": true
+          }
+        }
+      },
+      {
+        "id": "export_M2_to_T2",
+        "type": "bgp_configuration",
+        "description": "M2 announces to its provider T2 its own prefix and only its customer cone",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M2",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.3.1 advertised-routes json'",
+          "parser": "regex",
+          "success_condition": {
+            "pattern": "\\A(?=.*\"172\\.16\\.4\\.0/24\")(?!.*\"172\\.16\\.(?:1|2|3)\\.0/24\")",
+            "must_match": true
+          }
+        }
+      },
+      {
+        "id": "export_M1_to_M2",
+        "type": "bgp_configuration",
+        "description": "M1 announces to its peer M2 its own prefix and only its customer cone",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M1",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.4.2 advertised-routes json'",
+          "parser": "regex",
+          "success_condition": {
+            "pattern": "\\A(?=.*\"172\\.16\\.3\\.0/24\")(?!.*\"172\\.16\\.(?:1|2|4|6)\\.0/24\")",
+            "must_match": true
+          }
+        }
+      },
+      {
+        "id": "export_M2_to_M1",
+        "type": "bgp_configuration",
+        "description": "M2 announces to its peer M1 its own prefix and only its customer cone",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M2",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.4.1 advertised-routes json'",
+          "parser": "regex",
+          "success_condition": {
+            "pattern": "\\A(?=.*\"172\\.16\\.4\\.0/24\")(?!.*\"172\\.16\\.(?:1|2|3)\\.0/24\")",
+            "must_match": true
+          }
+        }
+      },
+      {
+        "id": "export_C1_to_M1",
+        "type": "bgp_configuration",
+        "description": "C1 announces to its provider M1 its own prefix and only its customer cone",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "C1",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.5.1 advertised-routes json'",
+          "parser": "regex",
+          "success_condition": {
+            "pattern": "\\A(?=.*\"172\\.16\\.5\\.0/24\")(?!.*\"172\\.16\\.(?:1|2|3|4|6)\\.0/24\")",
+            "must_match": true
+          }
+        }
+      },
+      {
+        "id": "export_C1_to_M2",
+        "type": "bgp_configuration",
+        "description": "C1 announces to its provider M2 its own prefix and only its customer cone",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "C1",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.6.1 advertised-routes json'",
+          "parser": "regex",
+          "success_condition": {
+            "pattern": "\\A(?=.*\"172\\.16\\.5\\.0/24\")(?!.*\"172\\.16\\.(?:1|2|3|4|6)\\.0/24\")",
+            "must_match": true
+          }
+        }
+      },
+      {
+        "id": "export_C2_to_M2",
+        "type": "bgp_configuration",
+        "description": "C2 announces to its provider M2 its own prefix and only its customer cone",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "C2",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.7.1 advertised-routes json'",
+          "parser": "regex",
+          "success_condition": {
+            "pattern": "\\A(?=.*\"172\\.16\\.6\\.0/24\")(?!.*\"172\\.16\\.(?:1|2|3|4|5|7)\\.0/24\")",
+            "must_match": true
+          }
+        }
+      },
+      {
+        "id": "export_D_to_C1",
+        "type": "bgp_configuration",
+        "description": "D announces to its provider C1 its own prefix and only its customer cone",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "D",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.8.1 advertised-routes json'",
+          "parser": "regex",
+          "success_condition": {
+            "pattern": "\\A(?=.*\"172\\.16\\.7\\.0/24\")(?!.*\"172\\.16\\.(?:1|2|3|4|5|6)\\.0/24\")",
+            "must_match": true
+          }
+        }
+      },
+      {
+        "id": "export_D_to_T2",
+        "type": "bgp_configuration",
+        "description": "D announces to its provider T2 its own prefix and only its customer cone",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "D",
+          "command": "vtysh -c 'show ip bgp neighbors 10.0.9.1 advertised-routes json'",
+          "parser": "regex",
+          "success_condition": {
+            "pattern": "\\A(?=.*\"172\\.16\\.7\\.0/24\")(?!.*\"172\\.16\\.(?:1|2|3|4|5|6)\\.0/24\")",
+            "must_match": true
+          }
+        }
+      },
+      {
+        "id": "prefer_T1_to_D",
+        "type": "route_exists",
+        "description": "T1 forwards to D's prefix via M1: customer route (3 hops) over the shorter peer route via T2",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T1",
+          "command": "vtysh -c 'show ip route 172.16.7.0/24'",
+          "parser": "text",
+          "success_condition": {
+            "contains_all": [
+              "Known via \"bgp\"",
+              "* 10.0.2.2, via"
+            ]
+          }
+        }
+      },
+      {
+        "id": "prefer_M2_to_D",
+        "type": "route_exists",
+        "description": "M2 forwards to D's prefix via C1: customer route over the equally long provider route via T2",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M2",
+          "command": "vtysh -c 'show ip route 172.16.7.0/24'",
+          "parser": "text",
+          "success_condition": {
+            "contains_all": [
+              "Known via \"bgp\"",
+              "* 10.0.6.2, via"
+            ]
+          }
+        }
+      },
+      {
+        "id": "prefer_T2_to_M1",
+        "type": "route_exists",
+        "description": "T2 forwards to M1's prefix via T1: peer route; no customer may offer a route to M1",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "T2",
+          "command": "vtysh -c 'show ip route 172.16.3.0/24'",
+          "parser": "text",
+          "success_condition": {
+            "contains_all": [
+              "Known via \"bgp\"",
+              "* 10.0.1.1, via"
+            ]
+          }
+        }
+      },
+      {
+        "id": "prefer_M1_to_M2",
+        "type": "route_exists",
+        "description": "M1 forwards to M2's prefix via M2: direct peer route; the multihomed customer C1 must not offer one",
+        "evaluation": {
+          "method": "exec_and_parse",
+          "target_node": "M1",
+          "command": "vtysh -c 'show ip route 172.16.4.0/24'",
+          "parser": "text",
+          "success_condition": {
+            "contains_all": [
+              "Known via \"bgp\"",
+              "* 10.0.4.2, via"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "preconfiguration": [
+    {
+      "node": "T1",
+      "command": "ip link add dummy0 type dummy && ip link set dummy0 up && vtysh -c 'conf t' -c 'interface dummy0' -c 'ip address 172.16.1.1/24' -c 'interface eth1' -c 'ip address 10.0.1.1/30' -c 'interface eth2' -c 'ip address 10.0.2.1/30'"
+    },
+    {
+      "node": "T2",
+      "command": "ip link add dummy0 type dummy && ip link set dummy0 up && vtysh -c 'conf t' -c 'interface dummy0' -c 'ip address 172.16.2.1/24' -c 'interface eth1' -c 'ip address 10.0.1.2/30' -c 'interface eth2' -c 'ip address 10.0.3.1/30' -c 'interface eth3' -c 'ip address 10.0.9.1/30'"
+    },
+    {
+      "node": "M1",
+      "command": "ip link add dummy0 type dummy && ip link set dummy0 up && vtysh -c 'conf t' -c 'interface dummy0' -c 'ip address 172.16.3.1/24' -c 'interface eth1' -c 'ip address 10.0.2.2/30' -c 'interface eth2' -c 'ip address 10.0.4.1/30' -c 'interface eth3' -c 'ip address 10.0.5.1/30'"
+    },
+    {
+      "node": "M2",
+      "command": "ip link add dummy0 type dummy && ip link set dummy0 up && vtysh -c 'conf t' -c 'interface dummy0' -c 'ip address 172.16.4.1/24' -c 'interface eth1' -c 'ip address 10.0.3.2/30' -c 'interface eth2' -c 'ip address 10.0.4.2/30' -c 'interface eth3' -c 'ip address 10.0.6.1/30' -c 'interface eth4' -c 'ip address 10.0.7.1/30'"
+    },
+    {
+      "node": "C1",
+      "command": "ip link add dummy0 type dummy && ip link set dummy0 up && vtysh -c 'conf t' -c 'interface dummy0' -c 'ip address 172.16.5.1/24' -c 'interface eth1' -c 'ip address 10.0.5.2/30' -c 'interface eth2' -c 'ip address 10.0.6.2/30' -c 'interface eth3' -c 'ip address 10.0.8.1/30'"
+    },
+    {
+      "node": "C2",
+      "command": "ip link add dummy0 type dummy && ip link set dummy0 up && vtysh -c 'conf t' -c 'interface dummy0' -c 'ip address 172.16.6.1/24' -c 'interface eth1' -c 'ip address 10.0.7.2/30'"
+    },
+    {
+      "node": "D",
+      "command": "ip link add dummy0 type dummy && ip link set dummy0 up && vtysh -c 'conf t' -c 'interface dummy0' -c 'ip address 172.16.7.1/24' -c 'interface eth1' -c 'ip address 10.0.8.2/30' -c 'interface eth2' -c 'ip address 10.0.9.2/30'"
+    }
+  ],
+  "fault_verification": [
+    {
+      "id": "pre_addr_T1",
+      "type": "interface_up",
+      "description": "T1 has its prefix address",
+      "evaluation": {
+        "method": "exec_and_parse",
+        "target_node": "T1",
+        "command": "ip -4 addr show dummy0",
+        "parser": "text",
+        "success_condition": {
+          "contains_text": "172.16.1.1/24"
+        }
+      }
+    },
+    {
+      "id": "pre_addr_T2",
+      "type": "interface_up",
+      "description": "T2 has its prefix address",
+      "evaluation": {
+        "method": "exec_and_parse",
+        "target_node": "T2",
+        "command": "ip -4 addr show dummy0",
+        "parser": "text",
+        "success_condition": {
+          "contains_text": "172.16.2.1/24"
+        }
+      }
+    },
+    {
+      "id": "pre_addr_M1",
+      "type": "interface_up",
+      "description": "M1 has its prefix address",
+      "evaluation": {
+        "method": "exec_and_parse",
+        "target_node": "M1",
+        "command": "ip -4 addr show dummy0",
+        "parser": "text",
+        "success_condition": {
+          "contains_text": "172.16.3.1/24"
+        }
+      }
+    },
+    {
+      "id": "pre_addr_M2",
+      "type": "interface_up",
+      "description": "M2 has its prefix address",
+      "evaluation": {
+        "method": "exec_and_parse",
+        "target_node": "M2",
+        "command": "ip -4 addr show dummy0",
+        "parser": "text",
+        "success_condition": {
+          "contains_text": "172.16.4.1/24"
+        }
+      }
+    },
+    {
+      "id": "pre_addr_C1",
+      "type": "interface_up",
+      "description": "C1 has its prefix address",
+      "evaluation": {
+        "method": "exec_and_parse",
+        "target_node": "C1",
+        "command": "ip -4 addr show dummy0",
+        "parser": "text",
+        "success_condition": {
+          "contains_text": "172.16.5.1/24"
+        }
+      }
+    },
+    {
+      "id": "pre_addr_C2",
+      "type": "interface_up",
+      "description": "C2 has its prefix address",
+      "evaluation": {
+        "method": "exec_and_parse",
+        "target_node": "C2",
+        "command": "ip -4 addr show dummy0",
+        "parser": "text",
+        "success_condition": {
+          "contains_text": "172.16.6.1/24"
+        }
+      }
+    },
+    {
+      "id": "pre_addr_D",
+      "type": "interface_up",
+      "description": "D has its prefix address",
+      "evaluation": {
+        "method": "exec_and_parse",
+        "target_node": "D",
+        "command": "ip -4 addr show dummy0",
+        "parser": "text",
+        "success_condition": {
+          "contains_text": "172.16.7.1/24"
+        }
+      }
+    }
+  ],
+  "convergence": {
+    "timeout_seconds": 30,
+    "check_interval_seconds": 5
+  }
+}

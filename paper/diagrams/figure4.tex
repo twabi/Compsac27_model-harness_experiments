@@ -1,0 +1,39 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,amsmath,amssymb,graphicx,tikz}
+\usetikzlibrary{arrows.meta,fit,positioning,calc}
+\definecolor{fblue}{HTML}{0F4D92}
+\definecolor{fbluelight}{HTML}{3775BA}
+\definecolor{fneutral}{HTML}{CFCECE}
+\definecolor{fneutraldark}{HTML}{4D4D4D}
+\definecolor{fgreen}{HTML}{AADCA9}
+\definecolor{fredstrong}{HTML}{B64342}
+\definecolor{fteal}{HTML}{42949E}
+\definecolor{fviolet}{HTML}{9A4D8E}
+
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\refh}{H_{\mathrm{ref}}}
+
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,
+    blk/.style={draw=fneutraldark, rounded corners, align=center, minimum height=0.95cm, inner sep=4pt},
+    arr/.style={-{Stealth}, thick},
+    lab/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+  \node[blk, fill=fbluelight!18, text width=2.3cm] (M) at (0,0) {\textbf{11 LLM Models}\\{\scriptsize OpenRouter API}\\{\scriptsize (low effort)}};
+  \node[blk, fill=fviolet!14, draw=fviolet, thick, text width=2.5cm] (H) at (3.6,0) {\textbf{Harness Layer}\\{\scriptsize $H_0$ (min access)}\\{\scriptsize vs. $H_F$ (7 features)}};
+  \node[blk, fill=fgreen!55, text width=2.9cm] (P) at (7.6,0) {\textbf{NetAgentBench Platform}\\{\scriptsize Containerlab + FRR 8.4}\\{\scriptsize 7-AS, 9-link BGP lab}};
+  \node[blk, fill=fneutral!30, text width=3.3cm] (E) at (7.6,-1.75) {\textbf{Deterministic Evaluator}\\{\scriptsize 30s convergence wait}\\{\scriptsize 45 predicates + repeat check}};
+  \node[blk, fill=fteal!18, draw=fteal, text width=3.0cm] (D) at (1.8,-1.75) {\textbf{Distributional Audit}\\{\scriptsize $F_H, \Delta, W_1, \Phi_H$,}\\{\scriptsize \& incapability probes}};
+  \draw[arr] (M.north east) -- node[lab, above] {proposals} (H.north west);
+  \draw[arr] (H.south west) -- node[lab, below] {context $z_t$} (M.south east);
+  \draw[arr] (H.north east) -- node[lab, above] {CLI cmds} (P.north west);
+  \draw[arr] (P.south west) -- node[lab, below] {stdout/err} (H.south east);
+  \draw[arr] (P.south) -- node[lab, right] {final state $s_f$} (E.north);
+  \draw[arr] (E.west) -- node[lab, above] {45-bit vector $\Phi_H$} (D.east);
+  \draw[arr, dashed, fneutraldark] (H.south) |- (D.north east);
+\end{tikzpicture}
+\end{document}

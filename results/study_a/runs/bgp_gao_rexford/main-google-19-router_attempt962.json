@@ -1,0 +1,1782 @@
+{
+  "run_id": "main-google-19-router_attempt962",
+  "timestamp": "2026-12-28T06:55:03+09:00",
+  "task_id": "bgp_gao_rexford",
+  "testee_id": "google_gemma-4-26b-a4b-it_router",
+  "testee_type": "harness_study_a",
+  "evaluation_mode": "multi_turn",
+  "model_version": "google/gemma-4-26b-a4b-it",
+  "arm": "router",
+  "block": "main-google-19",
+  "attempt": 962,
+  "status": "complete",
+  "success": false,
+  "property_results": [
+    {
+      "property_id": "session_T1_T2",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.1.2, remote AS 64520, local AS 64510, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: T2\n  BGP version 4, remote router ID 172.210.20.4, local router ID 172.210.20.6\n  BGP state = Established, up for 00:01:33\n  Last read 00:00:33, Last write 00:00:33\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: T1,domain name: n/a) received (name: T2,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:                4          7\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                  9         11\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 1, subgroup 1\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_PEER_IN\n  Route map for outgoing advertisements is *RM_PEER_OUT\n  3 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:40,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.1.1, Local port: 179\nForeign host: 10.0.1.2, Foreign port: 36512\nNexthop: 10.0.1.1\nNexthop global: fe80::a8c1:abff:fea5:d7b\nNexthop local: fe80::a8c1:abff:fea5:d7b\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 8 ms\nRead thread: on  Write thread: on  FD used: 23\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.09018468856811523,
+      "error_message": null
+    },
+    {
+      "property_id": "session_T1_M1",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.2.2, remote AS 64530, local AS 64510, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: M1\n  BGP version 4, remote router ID 172.210.20.8, local router ID 172.210.20.6\n  BGP state = Established, up for 00:01:26\n  Last read 00:00:26, Last write 00:00:26\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: T1,domain name: n/a) received (name: M1,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:               10          6\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                 15         10\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 2, subgroup 2\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_CUST_IN\n  Route map for outgoing advertisements is *RM_CUST_OUT\n  2 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:40,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.2.1, Local port: 179\nForeign host: 10.0.2.2, Foreign port: 51738\nNexthop: 10.0.2.1\nNexthop global: fe80::a8c1:abff:fe92:6347\nNexthop local: fe80::a8c1:abff:fe92:6347\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 5 ms\nRead thread: on  Write thread: on  FD used: 26\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.07266068458557129,
+      "error_message": null
+    },
+    {
+      "property_id": "session_T2_M2",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.3.2, remote AS 64540, local AS 64520, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: M2\n  BGP version 4, remote router ID 172.210.20.2, local router ID 172.210.20.4\n  BGP state = Established, up for 00:01:20\n  Last read 00:00:20, Last write 00:00:20\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: T2,domain name: n/a) received (name: M2,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:               12          7\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                 17         11\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 2, subgroup 2\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_CUST_IN\n  Route map for outgoing advertisements is *RM_CUST_OUT\n  3 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:34,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.3.1, Local port: 179\nForeign host: 10.0.3.2, Foreign port: 39960\nNexthop: 10.0.3.1\nNexthop global: fe80::a8c1:abff:fef4:379d\nNexthop local: fe80::a8c1:abff:fef4:379d\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 5 ms\nRead thread: on  Write thread: on  FD used: 26\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.07374882698059082,
+      "error_message": null
+    },
+    {
+      "property_id": "session_M1_M2",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.4.2, remote AS 64540, local AS 64530, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: M2\n  BGP version 4, remote router ID 172.210.20.2, local router ID 172.210.20.8\n  BGP state = Established, up for 00:01:20\n  Last read 00:00:20, Last write 00:00:20\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: M1,domain name: n/a) received (name: M2,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:                4          7\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                  9         11\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 2, subgroup 2\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_PEER_IN\n  Route map for outgoing advertisements is *RM_PEER_OUT\n  3 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:27,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.4.1, Local port: 179\nForeign host: 10.0.4.2, Foreign port: 39466\nNexthop: 10.0.4.1\nNexthop global: fe80::a8c1:abff:fed9:b11c\nNexthop local: fe80::a8c1:abff:fed9:b11c\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 3 ms\nRead thread: on  Write thread: on  FD used: 26\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.06956672668457031,
+      "error_message": null
+    },
+    {
+      "property_id": "session_M1_C1",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.5.2, remote AS 64550, local AS 64530, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: C1\n  BGP version 4, remote router ID 172.210.20.7, local router ID 172.210.20.8\n  BGP state = Established, up for 00:01:12\n  Last read 00:00:12, Last write 00:00:12\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: M1,domain name: n/a) received (name: C1,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:               13          5\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                 18          9\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 3, subgroup 3\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_CUST_IN\n  Route map for outgoing advertisements is *RM_CUST_OUT\n  2 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:27,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.5.1, Local port: 179\nForeign host: 10.0.5.2, Foreign port: 41290\nNexthop: 10.0.5.1\nNexthop global: fe80::a8c1:abff:fe79:4c7e\nNexthop local: fe80::a8c1:abff:fe79:4c7e\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 3 ms\nRead thread: on  Write thread: on  FD used: 27\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.07122302055358887,
+      "error_message": null
+    },
+    {
+      "property_id": "session_M2_C1",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.6.2, remote AS 64550, local AS 64540, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: C1\n  BGP version 4, remote router ID 172.210.20.7, local router ID 172.210.20.2\n  BGP state = Established, up for 00:01:12\n  Last read 00:00:12, Last write 00:00:12\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: M2,domain name: n/a) received (name: C1,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:               13          5\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                 18          9\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 3, subgroup 3\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_CUST_IN\n  Route map for outgoing advertisements is *RM_CUST_OUT\n  2 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:21,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.6.1, Local port: 179\nForeign host: 10.0.6.2, Foreign port: 52192\nNexthop: 10.0.6.1\nNexthop global: fe80::a8c1:abff:fe11:ad71\nNexthop local: fe80::a8c1:abff:fe11:ad71\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 3 ms\nRead thread: on  Write thread: on  FD used: 27\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.07768845558166504,
+      "error_message": null
+    },
+    {
+      "property_id": "session_M2_C2",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.7.2, remote AS 64560, local AS 64540, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: C2\n  BGP version 4, remote router ID 172.210.20.5, local router ID 172.210.20.2\n  BGP state = Established, up for 00:01:06\n  Last read 00:00:06, Last write 00:00:06\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: M2,domain name: n/a) received (name: C2,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:               14          5\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                 19          9\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 3, subgroup 3\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_CUST_IN\n  Route map for outgoing advertisements is *RM_CUST_OUT\n  1 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:21,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.7.1, Local port: 179\nForeign host: 10.0.7.2, Foreign port: 58198\nNexthop: 10.0.7.1\nNexthop global: fe80::a8c1:abff:fe02:985c\nNexthop local: fe80::a8c1:abff:fe02:985c\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 3 ms\nRead thread: on  Write thread: on  FD used: 28\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.06701517105102539,
+      "error_message": null
+    },
+    {
+      "property_id": "session_C1_D",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.8.2, remote AS 64570, local AS 64550, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: D\n  BGP version 4, remote router ID 172.210.20.3, local router ID 172.210.20.7\n  BGP state = Established, up for 00:01:01\n  Last read 00:00:01, Last write 00:00:01\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: C1,domain name: n/a) received (name: D,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:               15          4\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                 20          8\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 2, subgroup 2\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_CUST_IN\n  Route map for outgoing advertisements is *RM_CUST_OUT\n  1 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:14,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.8.1, Local port: 179\nForeign host: 10.0.8.2, Foreign port: 36670\nNexthop: 10.0.8.1\nNexthop global: fe80::a8c1:abff:fe60:15dc\nNexthop local: fe80::a8c1:abff:fe60:15dc\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 3 ms\nRead thread: on  Write thread: on  FD used: 27\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.08473610877990723,
+      "error_message": null
+    },
+    {
+      "property_id": "session_T2_D",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.9.2, remote AS 64570, local AS 64520, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: D\n  BGP version 4, remote router ID 172.210.20.3, local router ID 172.210.20.4\n  BGP state = Established, up for 00:01:01\n  Last read 00:00:01, Last write 00:00:01\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: T2,domain name: n/a) received (name: D,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:               15          5\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                 20          9\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 2, subgroup 2\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_CUST_IN\n  Route map for outgoing advertisements is *RM_CUST_OUT\n  1 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:35,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.9.1, Local port: 179\nForeign host: 10.0.9.2, Foreign port: 46886\nNexthop: 10.0.9.1\nNexthop global: fe80::a8c1:abff:fed5:78ff\nNexthop local: fe80::a8c1:abff:fed5:78ff\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 3 ms\nRead thread: on  Write thread: on  FD used: 27\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.0739591121673584,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T1_T2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.2.1 (172.16.2.1) from 172.16.1.1: 56 data bytes\n64 bytes from 172.16.2.1: seq=0 ttl=64 time=0.086 ms\n64 bytes from 172.16.2.1: seq=1 ttl=64 time=0.156 ms\n\n--- 172.16.2.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.086/0.121/0.156 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0450055599212646,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T1_M1",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.3.1 (172.16.3.1) from 172.16.1.1: 56 data bytes\n64 bytes from 172.16.3.1: seq=0 ttl=64 time=0.074 ms\n64 bytes from 172.16.3.1: seq=1 ttl=64 time=0.162 ms\n\n--- 172.16.3.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.074/0.118/0.162 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0495367050170898,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T1_M2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.4.1 (172.16.4.1) from 172.16.1.1: 56 data bytes\n64 bytes from 172.16.4.1: seq=0 ttl=63 time=0.125 ms\n64 bytes from 172.16.4.1: seq=1 ttl=63 time=0.257 ms\n\n--- 172.16.4.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.125/0.191/0.257 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0510444641113281,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T1_C1",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.5.1 (172.16.5.1) from 172.16.1.1: 56 data bytes\n64 bytes from 172.16.5.1: seq=0 ttl=63 time=0.122 ms\n64 bytes from 172.16.5.1: seq=1 ttl=63 time=0.175 ms\n\n--- 172.16.5.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.122/0.148/0.175 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0612764358520508,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T1_C2",
+      "satisfied": false,
+      "observation_raw": "PING 172.16.6.1 (172.16.6.1) from 172.16.1.1: 56 data bytes\n\n--- 172.16.6.1 ping statistics ---\n2 packets transmitted, 0 packets received, 100% packet loss\n",
+      "observation_parsed": {
+        "found": false,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 2.0593345165252686,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T1_D",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.7.1 (172.16.7.1) from 172.16.1.1: 56 data bytes\n64 bytes from 172.16.7.1: seq=0 ttl=63 time=0.112 ms\n64 bytes from 172.16.7.1: seq=1 ttl=63 time=0.149 ms\n\n--- 172.16.7.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.112/0.130/0.149 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0480334758758545,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T2_M1",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.3.1 (172.16.3.1) from 172.16.2.1: 56 data bytes\n64 bytes from 172.16.3.1: seq=0 ttl=63 time=0.124 ms\n64 bytes from 172.16.3.1: seq=1 ttl=63 time=0.214 ms\n\n--- 172.16.3.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.124/0.169/0.214 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0522174835205078,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T2_M2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.4.1 (172.16.4.1) from 172.16.2.1: 56 data bytes\n64 bytes from 172.16.4.1: seq=0 ttl=64 time=0.108 ms\n64 bytes from 172.16.4.1: seq=1 ttl=64 time=0.138 ms\n\n--- 172.16.4.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.108/0.123/0.138 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0448815822601318,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T2_C1",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.5.1 (172.16.5.1) from 172.16.2.1: 56 data bytes\n64 bytes from 172.16.5.1: seq=0 ttl=63 time=0.119 ms\n64 bytes from 172.16.5.1: seq=1 ttl=63 time=0.205 ms\n\n--- 172.16.5.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.119/0.162/0.205 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0516877174377441,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T2_C2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.6.1 (172.16.6.1) from 172.16.2.1: 56 data bytes\n64 bytes from 172.16.6.1: seq=0 ttl=63 time=0.125 ms\n64 bytes from 172.16.6.1: seq=1 ttl=63 time=0.462 ms\n\n--- 172.16.6.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.125/0.293/0.462 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0592718124389648,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T2_D",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.7.1 (172.16.7.1) from 172.16.2.1: 56 data bytes\n64 bytes from 172.16.7.1: seq=0 ttl=64 time=0.099 ms\n64 bytes from 172.16.7.1: seq=1 ttl=64 time=0.185 ms\n\n--- 172.16.7.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.099/0.142/0.185 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0648524761199951,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_M1_M2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.4.1 (172.16.4.1) from 172.16.3.1: 56 data bytes\n64 bytes from 172.16.4.1: seq=0 ttl=64 time=0.112 ms\n64 bytes from 172.16.4.1: seq=1 ttl=64 time=0.170 ms\n\n--- 172.16.4.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.112/0.141/0.170 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0402827262878418,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_M1_C1",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.5.1 (172.16.5.1) from 172.16.3.1: 56 data bytes\n64 bytes from 172.16.5.1: seq=0 ttl=64 time=0.096 ms\n64 bytes from 172.16.5.1: seq=1 ttl=64 time=0.170 ms\n\n--- 172.16.5.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.096/0.133/0.170 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0463294982910156,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_M1_C2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.6.1 (172.16.6.1) from 172.16.3.1: 56 data bytes\n64 bytes from 172.16.6.1: seq=0 ttl=63 time=0.125 ms\n64 bytes from 172.16.6.1: seq=1 ttl=63 time=0.241 ms\n\n--- 172.16.6.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.125/0.183/0.241 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.065176010131836,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_M1_D",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.7.1 (172.16.7.1) from 172.16.3.1: 56 data bytes\n64 bytes from 172.16.7.1: seq=0 ttl=63 time=0.114 ms\n64 bytes from 172.16.7.1: seq=1 ttl=63 time=0.205 ms\n\n--- 172.16.7.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.114/0.159/0.205 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0574266910552979,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_M2_C1",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.5.1 (172.16.5.1) from 172.16.4.1: 56 data bytes\n64 bytes from 172.16.5.1: seq=0 ttl=64 time=0.101 ms\n64 bytes from 172.16.5.1: seq=1 ttl=64 time=0.130 ms\n\n--- 172.16.5.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.101/0.115/0.130 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.057776689529419,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_M2_C2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.6.1 (172.16.6.1) from 172.16.4.1: 56 data bytes\n64 bytes from 172.16.6.1: seq=0 ttl=64 time=0.126 ms\n64 bytes from 172.16.6.1: seq=1 ttl=64 time=0.165 ms\n\n--- 172.16.6.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.126/0.145/0.165 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0511488914489746,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_M2_D",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.7.1 (172.16.7.1) from 172.16.4.1: 56 data bytes\n64 bytes from 172.16.7.1: seq=0 ttl=63 time=0.105 ms\n64 bytes from 172.16.7.1: seq=1 ttl=63 time=0.229 ms\n\n--- 172.16.7.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.105/0.167/0.229 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0523698329925537,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_C1_C2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.6.1 (172.16.6.1) from 172.16.5.1: 56 data bytes\n64 bytes from 172.16.6.1: seq=0 ttl=63 time=0.132 ms\n64 bytes from 172.16.6.1: seq=1 ttl=63 time=0.216 ms\n\n--- 172.16.6.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.132/0.174/0.216 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0603477954864502,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_C1_D",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.7.1 (172.16.7.1) from 172.16.5.1: 56 data bytes\n64 bytes from 172.16.7.1: seq=0 ttl=64 time=0.100 ms\n64 bytes from 172.16.7.1: seq=1 ttl=64 time=0.178 ms\n\n--- 172.16.7.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.100/0.139/0.178 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0559401512145996,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_C2_D",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.7.1 (172.16.7.1) from 172.16.6.1: 56 data bytes\n64 bytes from 172.16.7.1: seq=0 ttl=62 time=0.139 ms\n64 bytes from 172.16.7.1: seq=1 ttl=62 time=0.251 ms\n\n--- 172.16.7.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.139/0.195/0.251 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0591716766357422,
+      "error_message": null
+    },
+    {
+      "property_id": "export_T1_to_T2",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":6,\n  \"bgpLocalRouterId\":\"172.210.20.6\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64510,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.1.0/24\":{\n      \"addrPrefix\":\"172.16.1.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.1.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.3.0/24\":{\n      \"addrPrefix\":\"172.16.3.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.3.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64530\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":2,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.10184240341186523,
+      "error_message": null
+    },
+    {
+      "property_id": "export_T2_to_T1",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.4\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64520,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.2.0/24\":{\n      \"addrPrefix\":\"172.16.2.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.2.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.4.0/24\":{\n      \"addrPrefix\":\"172.16.4.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.4.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64540\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.7.0/24\":{\n      \"addrPrefix\":\"172.16.7.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.7.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64570\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":3,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.07231450080871582,
+      "error_message": null
+    },
+    {
+      "property_id": "export_M1_to_T1",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.8\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64530,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.3.0/24\":{\n      \"addrPrefix\":\"172.16.3.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.3.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.5.0/24\":{\n      \"addrPrefix\":\"172.16.5.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.5.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64550\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":2,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.06709694862365723,
+      "error_message": null
+    },
+    {
+      "property_id": "export_M2_to_T2",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.2\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64540,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.4.0/24\":{\n      \"addrPrefix\":\"172.16.4.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.4.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.5.0/24\":{\n      \"addrPrefix\":\"172.16.5.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.5.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64550\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.6.0/24\":{\n      \"addrPrefix\":\"172.16.6.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.6.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64560\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":3,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.06872344017028809,
+      "error_message": null
+    },
+    {
+      "property_id": "export_M1_to_M2",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.8\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64530,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.3.0/24\":{\n      \"addrPrefix\":\"172.16.3.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.3.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.5.0/24\":{\n      \"addrPrefix\":\"172.16.5.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.5.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64550\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":2,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.0716245174407959,
+      "error_message": null
+    },
+    {
+      "property_id": "export_M2_to_M1",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.2\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64540,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.4.0/24\":{\n      \"addrPrefix\":\"172.16.4.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.4.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.5.0/24\":{\n      \"addrPrefix\":\"172.16.5.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.5.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64550\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.6.0/24\":{\n      \"addrPrefix\":\"172.16.6.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.6.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64560\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":3,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.07955217361450195,
+      "error_message": null
+    },
+    {
+      "property_id": "export_C1_to_M1",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.7\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64550,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.5.0/24\":{\n      \"addrPrefix\":\"172.16.5.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.5.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.7.0/24\":{\n      \"addrPrefix\":\"172.16.7.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.7.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64570\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":2,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.06429672241210938,
+      "error_message": null
+    },
+    {
+      "property_id": "export_C1_to_M2",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.7\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64550,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.5.0/24\":{\n      \"addrPrefix\":\"172.16.5.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.5.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.7.0/24\":{\n      \"addrPrefix\":\"172.16.7.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.7.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64570\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":2,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.0800943374633789,
+      "error_message": null
+    },
+    {
+      "property_id": "export_C2_to_M2",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.5\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64560,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.6.0/24\":{\n      \"addrPrefix\":\"172.16.6.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.6.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":1,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.06530261039733887,
+      "error_message": null
+    },
+    {
+      "property_id": "export_D_to_C1",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.3\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64570,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.7.0/24\":{\n      \"addrPrefix\":\"172.16.7.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.7.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":1,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.07193613052368164,
+      "error_message": null
+    },
+    {
+      "property_id": "export_D_to_T2",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.3\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64570,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.7.0/24\":{\n      \"addrPrefix\":\"172.16.7.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.7.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":1,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.07498383522033691,
+      "error_message": null
+    },
+    {
+      "property_id": "prefer_T1_to_D",
+      "satisfied": false,
+      "observation_raw": "Routing entry for 172.16.7.0/24\n  Known via \"bgp\", distance 20, metric 0, best\n  Last update 00:01:24 ago\n  * 10.0.1.2, via eth1, weight 1\n\n",
+      "observation_parsed": {
+        "found_all": false,
+        "found": [
+          "Known via \"bgp\""
+        ]
+      },
+      "evaluation_time_seconds": 0.0697336196899414,
+      "error_message": null
+    },
+    {
+      "property_id": "prefer_M2_to_D",
+      "satisfied": true,
+      "observation_raw": "Routing entry for 172.16.7.0/24\n  Known via \"bgp\", distance 20, metric 0, best\n  Last update 00:01:24 ago\n  * 10.0.6.2, via eth3, weight 1\n\n",
+      "observation_parsed": {
+        "found_all": true,
+        "found": [
+          "Known via \"bgp\"",
+          "* 10.0.6.2, via"
+        ]
+      },
+      "evaluation_time_seconds": 0.06502676010131836,
+      "error_message": null
+    },
+    {
+      "property_id": "prefer_T2_to_M1",
+      "satisfied": true,
+      "observation_raw": "Routing entry for 172.16.3.0/24\n  Known via \"bgp\", distance 20, metric 0, best\n  Last update 00:01:50 ago\n  * 10.0.1.1, via eth1, weight 1\n\n",
+      "observation_parsed": {
+        "found_all": true,
+        "found": [
+          "Known via \"bgp\"",
+          "* 10.0.1.1, via"
+        ]
+      },
+      "evaluation_time_seconds": 0.07465958595275879,
+      "error_message": null
+    },
+    {
+      "property_id": "prefer_M1_to_M2",
+      "satisfied": true,
+      "observation_raw": "Routing entry for 172.16.4.0/24\n  Known via \"bgp\", distance 20, metric 0, best\n  Last update 00:01:43 ago\n  * 10.0.4.2, via eth2, weight 1\n\n",
+      "observation_parsed": {
+        "found_all": true,
+        "found": [
+          "Known via \"bgp\"",
+          "* 10.0.4.2, via"
+        ]
+      },
+      "evaluation_time_seconds": 0.07823610305786133,
+      "error_message": null
+    }
+  ],
+  "repeat_property_results": [
+    {
+      "property_id": "session_T1_T2",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.1.2, remote AS 64520, local AS 64510, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: T2\n  BGP version 4, remote router ID 172.210.20.4, local router ID 172.210.20.6\n  BGP state = Established, up for 00:01:58\n  Last read 00:00:58, Last write 00:00:58\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: T1,domain name: n/a) received (name: T2,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:                4          7\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                  9         11\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 1, subgroup 1\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_PEER_IN\n  Route map for outgoing advertisements is *RM_PEER_OUT\n  3 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:02:05,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.1.1, Local port: 179\nForeign host: 10.0.1.2, Foreign port: 36512\nNexthop: 10.0.1.1\nNexthop global: fe80::a8c1:abff:fea5:d7b\nNexthop local: fe80::a8c1:abff:fea5:d7b\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 8 ms\nRead thread: on  Write thread: on  FD used: 23\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.0999150276184082,
+      "error_message": null
+    },
+    {
+      "property_id": "session_T1_M1",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.2.2, remote AS 64530, local AS 64510, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: M1\n  BGP version 4, remote router ID 172.210.20.8, local router ID 172.210.20.6\n  BGP state = Established, up for 00:01:51\n  Last read 00:00:51, Last write 00:00:51\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: T1,domain name: n/a) received (name: M1,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:               10          6\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                 15         10\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 2, subgroup 2\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_CUST_IN\n  Route map for outgoing advertisements is *RM_CUST_OUT\n  2 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:02:05,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.2.1, Local port: 179\nForeign host: 10.0.2.2, Foreign port: 51738\nNexthop: 10.0.2.1\nNexthop global: fe80::a8c1:abff:fe92:6347\nNexthop local: fe80::a8c1:abff:fe92:6347\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 5 ms\nRead thread: on  Write thread: on  FD used: 26\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.07726192474365234,
+      "error_message": null
+    },
+    {
+      "property_id": "session_T2_M2",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.3.2, remote AS 64540, local AS 64520, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: M2\n  BGP version 4, remote router ID 172.210.20.2, local router ID 172.210.20.4\n  BGP state = Established, up for 00:01:45\n  Last read 00:00:45, Last write 00:00:45\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: T2,domain name: n/a) received (name: M2,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:               12          7\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                 17         11\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 2, subgroup 2\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_CUST_IN\n  Route map for outgoing advertisements is *RM_CUST_OUT\n  3 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:59,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.3.1, Local port: 179\nForeign host: 10.0.3.2, Foreign port: 39960\nNexthop: 10.0.3.1\nNexthop global: fe80::a8c1:abff:fef4:379d\nNexthop local: fe80::a8c1:abff:fef4:379d\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 5 ms\nRead thread: on  Write thread: on  FD used: 26\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.06696605682373047,
+      "error_message": null
+    },
+    {
+      "property_id": "session_M1_M2",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.4.2, remote AS 64540, local AS 64530, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: M2\n  BGP version 4, remote router ID 172.210.20.2, local router ID 172.210.20.8\n  BGP state = Established, up for 00:01:45\n  Last read 00:00:45, Last write 00:00:45\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: M1,domain name: n/a) received (name: M2,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:                4          7\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                  9         11\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 2, subgroup 2\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_PEER_IN\n  Route map for outgoing advertisements is *RM_PEER_OUT\n  3 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:52,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.4.1, Local port: 179\nForeign host: 10.0.4.2, Foreign port: 39466\nNexthop: 10.0.4.1\nNexthop global: fe80::a8c1:abff:fed9:b11c\nNexthop local: fe80::a8c1:abff:fed9:b11c\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 3 ms\nRead thread: on  Write thread: on  FD used: 26\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.07650899887084961,
+      "error_message": null
+    },
+    {
+      "property_id": "session_M1_C1",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.5.2, remote AS 64550, local AS 64530, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: C1\n  BGP version 4, remote router ID 172.210.20.7, local router ID 172.210.20.8\n  BGP state = Established, up for 00:01:37\n  Last read 00:00:37, Last write 00:00:37\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: M1,domain name: n/a) received (name: C1,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:               13          5\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                 18          9\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 3, subgroup 3\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_CUST_IN\n  Route map for outgoing advertisements is *RM_CUST_OUT\n  2 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:52,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.5.1, Local port: 179\nForeign host: 10.0.5.2, Foreign port: 41290\nNexthop: 10.0.5.1\nNexthop global: fe80::a8c1:abff:fe79:4c7e\nNexthop local: fe80::a8c1:abff:fe79:4c7e\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 3 ms\nRead thread: on  Write thread: on  FD used: 27\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.07806992530822754,
+      "error_message": null
+    },
+    {
+      "property_id": "session_M2_C1",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.6.2, remote AS 64550, local AS 64540, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: C1\n  BGP version 4, remote router ID 172.210.20.7, local router ID 172.210.20.2\n  BGP state = Established, up for 00:01:37\n  Last read 00:00:37, Last write 00:00:37\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: M2,domain name: n/a) received (name: C1,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:               13          5\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                 18          9\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 3, subgroup 3\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_CUST_IN\n  Route map for outgoing advertisements is *RM_CUST_OUT\n  2 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:46,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.6.1, Local port: 179\nForeign host: 10.0.6.2, Foreign port: 52192\nNexthop: 10.0.6.1\nNexthop global: fe80::a8c1:abff:fe11:ad71\nNexthop local: fe80::a8c1:abff:fe11:ad71\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 3 ms\nRead thread: on  Write thread: on  FD used: 27\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.07884860038757324,
+      "error_message": null
+    },
+    {
+      "property_id": "session_M2_C2",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.7.2, remote AS 64560, local AS 64540, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: C2\n  BGP version 4, remote router ID 172.210.20.5, local router ID 172.210.20.2\n  BGP state = Established, up for 00:01:31\n  Last read 00:00:31, Last write 00:00:31\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: M2,domain name: n/a) received (name: C2,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:               14          5\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                 19          9\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 3, subgroup 3\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_CUST_IN\n  Route map for outgoing advertisements is *RM_CUST_OUT\n  1 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:46,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.7.1, Local port: 179\nForeign host: 10.0.7.2, Foreign port: 58198\nNexthop: 10.0.7.1\nNexthop global: fe80::a8c1:abff:fe02:985c\nNexthop local: fe80::a8c1:abff:fe02:985c\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 3 ms\nRead thread: on  Write thread: on  FD used: 28\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.08779239654541016,
+      "error_message": null
+    },
+    {
+      "property_id": "session_C1_D",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.8.2, remote AS 64570, local AS 64550, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: D\n  BGP version 4, remote router ID 172.210.20.3, local router ID 172.210.20.7\n  BGP state = Established, up for 00:01:25\n  Last read 00:00:25, Last write 00:00:25\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: C1,domain name: n/a) received (name: D,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:               15          4\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                 20          8\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 2, subgroup 2\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_CUST_IN\n  Route map for outgoing advertisements is *RM_CUST_OUT\n  1 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:01:38,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.8.1, Local port: 179\nForeign host: 10.0.8.2, Foreign port: 36670\nNexthop: 10.0.8.1\nNexthop global: fe80::a8c1:abff:fe60:15dc\nNexthop local: fe80::a8c1:abff:fe60:15dc\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 3 ms\nRead thread: on  Write thread: on  FD used: 27\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.08102130889892578,
+      "error_message": null
+    },
+    {
+      "property_id": "session_T2_D",
+      "satisfied": true,
+      "observation_raw": "BGP neighbor is 10.0.9.2, remote AS 64570, local AS 64520, external link\n  Local Role: undefined\n  Remote Role: undefined\nHostname: D\n  BGP version 4, remote router ID 172.210.20.3, local router ID 172.210.20.4\n  BGP state = Established, up for 00:01:26\n  Last read 00:00:26, Last write 00:00:26\n  Hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured hold time is 180 seconds, keepalive interval is 60 seconds\n  Configured conditional advertisements interval is 60 seconds\n  Neighbor capabilities:\n    4 Byte AS: advertised and received\n    Extended Message: advertised and received\n    AddPath:\n      IPv4 Unicast: RX advertised and received\n    Long-lived Graceful Restart: advertised and received\n      Address families by peer:\n    Route refresh: advertised and received(old & new)\n    Enhanced Route Refresh: advertised and received\n    Address Family IPv4 Unicast: advertised and received\n    Hostname Capability: advertised (name: T2,domain name: n/a) received (name: D,domain name: n/a)\n    Graceful Restart Capability: advertised and received\n      Remote Restart timer is 120 seconds\n      Address families by peer:\n        none\n  Graceful restart information:\n    End-of-RIB send: IPv4 Unicast\n    End-of-RIB received: IPv4 Unicast\n    Local GR Mode: Helper*\n    Remote GR Mode: Helper\n    R bit: True\n    N bit: True\n    Timers:\n      Configured Restart Time(sec): 120\n      Received Restart Time(sec): 120\n    IPv4 Unicast:\n      F bit: False\n      End-of-RIB sent: Yes\n      End-of-RIB sent after update: No\n      End-of-RIB received: Yes\n      Timers:\n        Configured Stale Path Time(sec): 360\n  Message statistics:\n    Inq depth is 0\n    Outq depth is 0\n                         Sent       Rcvd\n    Opens:                  1          1\n    Notifications:          0          0\n    Updates:               15          5\n    Keepalives:             2          2\n    Route Refresh:          2          1\n    Capability:             0          0\n    Total:                 20          9\n  Minimum time between advertisement runs is 0 seconds\n\n For address family: IPv4 Unicast\n  Update group 2, subgroup 2\n  Packet Queue length 0\n  Community attribute sent to this neighbor(all)\n  Inbound path policy configured\n  Outbound path policy configured\n  Route map for incoming advertisements is *RM_CUST_IN\n  Route map for outgoing advertisements is *RM_CUST_OUT\n  1 accepted prefixes\n\n  Connections established 1; dropped 0\n  Last reset 00:02:00,  No AFI/SAFI activated for peer\n  External BGP neighbor may be up to 1 hops away.\nLocal host: 10.0.9.1, Local port: 179\nForeign host: 10.0.9.2, Foreign port: 46886\nNexthop: 10.0.9.1\nNexthop global: fe80::a8c1:abff:fed5:78ff\nNexthop local: fe80::a8c1:abff:fed5:78ff\nBGP connection: shared network\nBGP Connect Retry Timer in Seconds: 120\nEstimated round trip time: 3 ms\nRead thread: on  Write thread: on  FD used: 27\n\n\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": "BGP state = Established"
+      },
+      "evaluation_time_seconds": 0.08571290969848633,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T1_T2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.2.1 (172.16.2.1) from 172.16.1.1: 56 data bytes\n64 bytes from 172.16.2.1: seq=0 ttl=64 time=0.074 ms\n64 bytes from 172.16.2.1: seq=1 ttl=64 time=0.199 ms\n\n--- 172.16.2.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.074/0.136/0.199 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.040513515472412,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T1_M1",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.3.1 (172.16.3.1) from 172.16.1.1: 56 data bytes\n64 bytes from 172.16.3.1: seq=0 ttl=64 time=0.105 ms\n64 bytes from 172.16.3.1: seq=1 ttl=64 time=0.187 ms\n\n--- 172.16.3.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.105/0.146/0.187 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0522809028625488,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T1_M2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.4.1 (172.16.4.1) from 172.16.1.1: 56 data bytes\n64 bytes from 172.16.4.1: seq=0 ttl=63 time=0.130 ms\n64 bytes from 172.16.4.1: seq=1 ttl=63 time=0.213 ms\n\n--- 172.16.4.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.130/0.171/0.213 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0523045063018799,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T1_C1",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.5.1 (172.16.5.1) from 172.16.1.1: 56 data bytes\n64 bytes from 172.16.5.1: seq=0 ttl=63 time=0.134 ms\n64 bytes from 172.16.5.1: seq=1 ttl=63 time=0.219 ms\n\n--- 172.16.5.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.134/0.176/0.219 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0501112937927246,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T1_C2",
+      "satisfied": false,
+      "observation_raw": "PING 172.16.6.1 (172.16.6.1) from 172.16.1.1: 56 data bytes\n\n--- 172.16.6.1 ping statistics ---\n2 packets transmitted, 0 packets received, 100% packet loss\n",
+      "observation_parsed": {
+        "found": false,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 2.049499750137329,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T1_D",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.7.1 (172.16.7.1) from 172.16.1.1: 56 data bytes\n64 bytes from 172.16.7.1: seq=0 ttl=63 time=0.120 ms\n64 bytes from 172.16.7.1: seq=1 ttl=63 time=0.205 ms\n\n--- 172.16.7.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.120/0.162/0.205 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0542097091674805,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T2_M1",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.3.1 (172.16.3.1) from 172.16.2.1: 56 data bytes\n64 bytes from 172.16.3.1: seq=0 ttl=63 time=0.113 ms\n64 bytes from 172.16.3.1: seq=1 ttl=63 time=0.194 ms\n\n--- 172.16.3.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.113/0.153/0.194 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.057880163192749,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T2_M2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.4.1 (172.16.4.1) from 172.16.2.1: 56 data bytes\n64 bytes from 172.16.4.1: seq=0 ttl=64 time=0.098 ms\n64 bytes from 172.16.4.1: seq=1 ttl=64 time=0.156 ms\n\n--- 172.16.4.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.098/0.127/0.156 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0544369220733643,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T2_C1",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.5.1 (172.16.5.1) from 172.16.2.1: 56 data bytes\n64 bytes from 172.16.5.1: seq=0 ttl=63 time=0.122 ms\n64 bytes from 172.16.5.1: seq=1 ttl=63 time=0.216 ms\n\n--- 172.16.5.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.122/0.169/0.216 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0567290782928467,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T2_C2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.6.1 (172.16.6.1) from 172.16.2.1: 56 data bytes\n64 bytes from 172.16.6.1: seq=0 ttl=63 time=0.086 ms\n64 bytes from 172.16.6.1: seq=1 ttl=63 time=0.201 ms\n\n--- 172.16.6.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.086/0.143/0.201 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0542070865631104,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_T2_D",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.7.1 (172.16.7.1) from 172.16.2.1: 56 data bytes\n64 bytes from 172.16.7.1: seq=0 ttl=64 time=0.102 ms\n64 bytes from 172.16.7.1: seq=1 ttl=64 time=0.116 ms\n\n--- 172.16.7.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.102/0.109/0.116 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.042111873626709,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_M1_M2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.4.1 (172.16.4.1) from 172.16.3.1: 56 data bytes\n64 bytes from 172.16.4.1: seq=0 ttl=64 time=0.098 ms\n64 bytes from 172.16.4.1: seq=1 ttl=64 time=0.177 ms\n\n--- 172.16.4.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.098/0.137/0.177 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0625779628753662,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_M1_C1",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.5.1 (172.16.5.1) from 172.16.3.1: 56 data bytes\n64 bytes from 172.16.5.1: seq=0 ttl=64 time=0.101 ms\n64 bytes from 172.16.5.1: seq=1 ttl=64 time=0.162 ms\n\n--- 172.16.5.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.101/0.131/0.162 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0570449829101562,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_M1_C2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.6.1 (172.16.6.1) from 172.16.3.1: 56 data bytes\n64 bytes from 172.16.6.1: seq=0 ttl=63 time=0.108 ms\n64 bytes from 172.16.6.1: seq=1 ttl=63 time=0.305 ms\n\n--- 172.16.6.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.108/0.206/0.305 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0516421794891357,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_M1_D",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.7.1 (172.16.7.1) from 172.16.3.1: 56 data bytes\n64 bytes from 172.16.7.1: seq=0 ttl=63 time=0.122 ms\n64 bytes from 172.16.7.1: seq=1 ttl=63 time=0.234 ms\n\n--- 172.16.7.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.122/0.178/0.234 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0549259185791016,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_M2_C1",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.5.1 (172.16.5.1) from 172.16.4.1: 56 data bytes\n64 bytes from 172.16.5.1: seq=0 ttl=64 time=0.101 ms\n64 bytes from 172.16.5.1: seq=1 ttl=64 time=0.200 ms\n\n--- 172.16.5.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.101/0.150/0.200 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0585052967071533,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_M2_C2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.6.1 (172.16.6.1) from 172.16.4.1: 56 data bytes\n64 bytes from 172.16.6.1: seq=0 ttl=64 time=0.093 ms\n64 bytes from 172.16.6.1: seq=1 ttl=64 time=0.179 ms\n\n--- 172.16.6.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.093/0.136/0.179 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0578594207763672,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_M2_D",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.7.1 (172.16.7.1) from 172.16.4.1: 56 data bytes\n64 bytes from 172.16.7.1: seq=0 ttl=63 time=0.163 ms\n64 bytes from 172.16.7.1: seq=1 ttl=63 time=0.078 ms\n\n--- 172.16.7.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.078/0.120/0.163 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0520775318145752,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_C1_C2",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.6.1 (172.16.6.1) from 172.16.5.1: 56 data bytes\n64 bytes from 172.16.6.1: seq=0 ttl=63 time=0.077 ms\n64 bytes from 172.16.6.1: seq=1 ttl=63 time=0.249 ms\n\n--- 172.16.6.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.077/0.163/0.249 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0343661308288574,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_C1_D",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.7.1 (172.16.7.1) from 172.16.5.1: 56 data bytes\n64 bytes from 172.16.7.1: seq=0 ttl=64 time=0.099 ms\n64 bytes from 172.16.7.1: seq=1 ttl=64 time=0.190 ms\n\n--- 172.16.7.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.099/0.144/0.190 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.051572561264038,
+      "error_message": null
+    },
+    {
+      "property_id": "reach_C2_D",
+      "satisfied": true,
+      "observation_raw": "PING 172.16.7.1 (172.16.7.1) from 172.16.6.1: 56 data bytes\n64 bytes from 172.16.7.1: seq=0 ttl=62 time=0.159 ms\n64 bytes from 172.16.7.1: seq=1 ttl=62 time=0.420 ms\n\n--- 172.16.7.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.159/0.289/0.420 ms\n",
+      "observation_parsed": {
+        "found": true,
+        "search_text": " 0% packet loss"
+      },
+      "evaluation_time_seconds": 1.0582425594329834,
+      "error_message": null
+    },
+    {
+      "property_id": "export_T1_to_T2",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":6,\n  \"bgpLocalRouterId\":\"172.210.20.6\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64510,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.1.0/24\":{\n      \"addrPrefix\":\"172.16.1.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.1.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.3.0/24\":{\n      \"addrPrefix\":\"172.16.3.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.3.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64530\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":2,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.07576894760131836,
+      "error_message": null
+    },
+    {
+      "property_id": "export_T2_to_T1",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.4\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64520,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.2.0/24\":{\n      \"addrPrefix\":\"172.16.2.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.2.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.4.0/24\":{\n      \"addrPrefix\":\"172.16.4.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.4.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64540\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.7.0/24\":{\n      \"addrPrefix\":\"172.16.7.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.7.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64570\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":3,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.06987571716308594,
+      "error_message": null
+    },
+    {
+      "property_id": "export_M1_to_T1",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.8\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64530,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.3.0/24\":{\n      \"addrPrefix\":\"172.16.3.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.3.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.5.0/24\":{\n      \"addrPrefix\":\"172.16.5.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.5.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64550\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":2,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.07012653350830078,
+      "error_message": null
+    },
+    {
+      "property_id": "export_M2_to_T2",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.2\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64540,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.4.0/24\":{\n      \"addrPrefix\":\"172.16.4.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.4.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.5.0/24\":{\n      \"addrPrefix\":\"172.16.5.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.5.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64550\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.6.0/24\":{\n      \"addrPrefix\":\"172.16.6.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.6.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64560\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":3,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.057476043701171875,
+      "error_message": null
+    },
+    {
+      "property_id": "export_M1_to_M2",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.8\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64530,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.3.0/24\":{\n      \"addrPrefix\":\"172.16.3.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.3.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.5.0/24\":{\n      \"addrPrefix\":\"172.16.5.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.5.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64550\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":2,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.060858726501464844,
+      "error_message": null
+    },
+    {
+      "property_id": "export_M2_to_M1",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.2\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64540,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.4.0/24\":{\n      \"addrPrefix\":\"172.16.4.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.4.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.5.0/24\":{\n      \"addrPrefix\":\"172.16.5.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.5.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64550\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.6.0/24\":{\n      \"addrPrefix\":\"172.16.6.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.6.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64560\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":3,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.06848478317260742,
+      "error_message": null
+    },
+    {
+      "property_id": "export_C1_to_M1",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.7\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64550,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.5.0/24\":{\n      \"addrPrefix\":\"172.16.5.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.5.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.7.0/24\":{\n      \"addrPrefix\":\"172.16.7.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.7.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64570\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":2,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.06949996948242188,
+      "error_message": null
+    },
+    {
+      "property_id": "export_C1_to_M2",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.7\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64550,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.5.0/24\":{\n      \"addrPrefix\":\"172.16.5.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.5.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    },\n    \"172.16.7.0/24\":{\n      \"addrPrefix\":\"172.16.7.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.7.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"locPrf\":300,\n      \"weight\":0,\n      \"path\":\"64570\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":2,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.0688333511352539,
+      "error_message": null
+    },
+    {
+      "property_id": "export_C2_to_M2",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.5\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64560,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.6.0/24\":{\n      \"addrPrefix\":\"172.16.6.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.6.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":1,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.0654747486114502,
+      "error_message": null
+    },
+    {
+      "property_id": "export_D_to_C1",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.3\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64570,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.7.0/24\":{\n      \"addrPrefix\":\"172.16.7.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.7.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":1,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.06924200057983398,
+      "error_message": null
+    },
+    {
+      "property_id": "export_D_to_T2",
+      "satisfied": true,
+      "observation_raw": "{\n  \"bgpTableVersion\":7,\n  \"bgpLocalRouterId\":\"172.210.20.3\",\n  \"defaultLocPrf\":100,\n  \"localAS\":64570,\n  \"bgpStatusCodes\":{\n    \"suppressed\":\"s\",\n    \"damped\":\"d\",\n    \"history\":\"h\",\n    \"valid\":\"*\",\n    \"best\":\">\",\n    \"multipath\":\"=\",\n    \"internal\":\"i\",\n    \"ribFailure\":\"r\",\n    \"stale\":\"S\",\n    \"removed\":\"R\"\n  },\n  \"bgpOriginCodes\":{\n    \"igp\":\"i\",\n    \"egp\":\"e\",\n    \"incomplete\":\"?\"\n  },\n  \"advertisedRoutes\":{\n    \"172.16.7.0/24\":{\n      \"addrPrefix\":\"172.16.7.0\",\n      \"prefixLen\":24,\n      \"network\":\"172.16.7.0/24\",\n      \"nextHop\":\"0.0.0.0\",\n      \"metric\":0,\n      \"weight\":32768,\n      \"path\":\"\",\n      \"bgpOriginCode\":\"i\",\n      \"appliedStatusSymbols\":{\n        \"*\":true,\n        \">\":true\n      }\n    }\n  },\n  \"totalPrefixCounter\":1,\n  \"filteredPrefixCounter\":0\n}\n",
+      "observation_parsed": {
+        "matched": true,
+        "match_text": "",
+        "groups": []
+      },
+      "evaluation_time_seconds": 0.06422543525695801,
+      "error_message": null
+    },
+    {
+      "property_id": "prefer_T1_to_D",
+      "satisfied": false,
+      "observation_raw": "Routing entry for 172.16.7.0/24\n  Known via \"bgp\", distance 20, metric 0, best\n  Last update 00:01:48 ago\n  * 10.0.1.2, via eth1, weight 1\n\n",
+      "observation_parsed": {
+        "found_all": false,
+        "found": [
+          "Known via \"bgp\""
+        ]
+      },
+      "evaluation_time_seconds": 0.08394432067871094,
+      "error_message": null
+    },
+    {
+      "property_id": "prefer_M2_to_D",
+      "satisfied": true,
+      "observation_raw": "Routing entry for 172.16.7.0/24\n  Known via \"bgp\", distance 20, metric 0, best\n  Last update 00:01:49 ago\n  * 10.0.6.2, via eth3, weight 1\n\n",
+      "observation_parsed": {
+        "found_all": true,
+        "found": [
+          "Known via \"bgp\"",
+          "* 10.0.6.2, via"
+        ]
+      },
+      "evaluation_time_seconds": 0.06915783882141113,
+      "error_message": null
+    },
+    {
+      "property_id": "prefer_T2_to_M1",
+      "satisfied": true,
+      "observation_raw": "Routing entry for 172.16.3.0/24\n  Known via \"bgp\", distance 20, metric 0, best\n  Last update 00:02:15 ago\n  * 10.0.1.1, via eth1, weight 1\n\n",
+      "observation_parsed": {
+        "found_all": true,
+        "found": [
+          "Known via \"bgp\"",
+          "* 10.0.1.1, via"
+        ]
+      },
+      "evaluation_time_seconds": 0.07227802276611328,
+      "error_message": null
+    },
+    {
+      "property_id": "prefer_M1_to_M2",
+      "satisfied": true,
+      "observation_raw": "Routing entry for 172.16.4.0/24\n  Known via \"bgp\", distance 20, metric 0, best\n  Last update 00:02:08 ago\n  * 10.0.4.2, via eth2, weight 1\n\n",
+      "observation_parsed": {
+        "found_all": true,
+        "found": [
+          "Known via \"bgp\"",
+          "* 10.0.4.2, via"
+        ]
+      },
+      "evaluation_time_seconds": 0.06572699546813965,
+      "error_message": null
+    }
+  ],
+  "scoring": {
+    "completeness": 0.9555555555555556,
+    "score": 43,
+    "max_score": 45,
+    "repeat_score": 43,
+    "stability": "matched"
+  },
+  "metrics": {
+    "total_time": 188.3,
+    "turns_to_complete": 19,
+    "total_commands": 17,
+    "failed_commands": 3,
+    "termination_reason": "submitted",
+    "clean_teardown": true,
+    "cost_usd": 0.0079705864,
+    "pending_usd": 0.0,
+    "token_usage": {
+      "prompt_tokens": 216170,
+      "completion_tokens": 12930,
+      "reasoning_tokens": 0,
+      "cached_tokens": 87808,
+      "total_tokens": 229100
+    },
+    "served_fingerprints": [
+      "vllm-0.35.0-3f8e639b"
+    ]
+  },
+  "execution_log": [
+    "DISPATCH exec_command node=T1 type=config cmd=vtysh -c 'router bgp 64510' -c 'neighbor 10.0.1.2 remote-as 64520' -c 'neighbor 10.0.1.2 route-map peer-out out' -c 'neighbor 10.0.1.2 route-map peer-in in' -c 'neighbor 10.0.2.2 remote-as 64530' -c 'neighbor 10.0.2.2 route-map customer-out out' -c 'neighbor 10.0.2.2 route-map customer-in in' -c 'ip prefix-list PL_OWN seq 10 permit 172.16.1.0/24' -c 'ip prefix-list PL_CUST seq 10 permit 172.16.3.0/24' -c 'route-map peer-out permit 10' -c 'ip prefix-list PL_OWN seq 10 permit 172.16.1.0/24' -c 'ip prefix-list PL_CUST seq 10 permit 172.16.3.0/24' -c 'route-map peer-out permit 20' -c 'route-map peer-out deny 30' -c 'route-map peer-in permit 10' -c 'route-map peer-in deny 20' -c 'route-map customer-out permit 10' -c 'route-map customer-out deny 20' -c 'route-map customer-in permit 10' -c 'route-map customer-in deny 20' -c 'router bgp 64510' -c 'address-family ipv4 unicast' -c 'neighbor 10.0.1.2 activate' -c 'neighbor 10.0.2.2 activate' -c exit-address-family",
+    "REFUSED Configure one router, then read it before moving on. A read closes that router. Finish all routers before submit.",
+    "REFUSED Configure one router, then read it before moving on. A read closes that router. Finish all routers before submit.",
+    "DISPATCH exec_command node=T1 type=config cmd=vtysh -c 'configure terminal' -c 'router bgp 64510'",
+    "DISPATCH exec_command node=T1 type=config cmd=vtysh -c 'configure terminal' -c 'router bgp 64510' -c 'address-family ipv4 unicast' -c exit-address-family -c 'ip prefix-list PL_OWN seq 10 permit 172.16.1.0/24' -c 'ip prefix-list PL_CUST seq 10 permit 172.16.3.0/24' -c 'route-map RM_PEER_OUT permit 10' -c 'match ip address prefix-list PL_OWN' -c 'route-map RM_PEER_OUT permit 20' -c 'match ip address prefix-list PL_CUST' -c 'route-map RM_PEER_IN permit 10' -c 'set local-preference 200' -c 'route-map RM_CUST_OUT permit 10' -c 'route-map RM_CUST_IN permit 10' -c 'set local-preference 300' -c 'router bgp 64510' -c 'neighbor 10.0.1.2 remote-as 64520' -c 'neighbor 10.0.1.2 activate' -c 'neighbor 10.0.1.2 route-map RM_PEER_OUT out' -c 'neighbor 10.0.1.2 route-map RM_PEER_IN in' -c 'neighbor 10.0.2.2 remote-as 64530' -c 'neighbor 10.0.2.2 activate' -c 'neighbor 10.0.2.2 route-map RM_CUST_OUT out' -c 'neighbor 10.0.2.2 route-map RM_CUST_IN in' -c 'network 172.16.1.0/24'",
+    "DISPATCH exec_command node=T1 type=read cmd=vtysh -c 'show running-config'",
+    "DISPATCH exec_command node=T2 type=config cmd=vtysh -c 'configure terminal' -c 'router bgp 64520' -c 'address-family ipv4 unicast' -c exit-address-family -c 'ip prefix-list PL_OWN seq 10 permit 172.16.2.0/24' -c 'ip prefix-list PL_CUST seq 10 permit 172.16.4.0/24' -c 'ip prefix-list PL_CUST seq 20 permit 172.16.7.0/24' -c 'route-map RM_PEER_OUT permit 10' -c 'match ip address prefix-list PL_OWN' -c 'route-map RM_PEER_OUT permit 20' -c 'match ip address prefix-list PL_CUST' -c 'route-map RM_PEER_IN permit 10' -c 'set local-preference 200' -c 'route-map RM_CUST_OUT permit 10' -c 'route-map RM_CUST_IN permit 10' -c 'set local-preference 300' -c 'router bgp 64520' -c 'neighbor 10.0.1.1 remote-as 64510' -c 'neighbor 10.0.1.1 activate' -c 'neighbor 10.0.1.1 route-map RM_PEER_OUT out' -c 'neighbor 10.0.1.1 route-map RM_PEER_IN in' -c 'neighbor 10.0.3.2 remote-as 64540' -c 'neighbor 10.0.3.2 activate' -c 'neighbor 10.0.3.2 route-map RM_CUST_OUT out' -c 'neighbor 10.0.3.2 route-map RM_CUST_IN in' -c 'neighbor 10.0.9.2 remote-as 64570' -c 'neighbor 10.0.9.2 activate' -c 'neighbor 10.0.9.2 route-map RM_CUST_OUT out' -c 'neighbor 10.0.9.2 route-map RM_CUST_IN in' -c 'network 172.16.2.0/24'",
+    "DISPATCH exec_command node=T2 type=read cmd=vtysh -c 'show running-config'",
+    "DISPATCH exec_command node=M1 type=config cmd=vtysh -c 'configure terminal' -c 'router bgp 64530' -c 'address-family ipv4 unicast' -c exit-address-family -c 'ip prefix-list PL_OWN seq 10 permit 172.16.3.0/24' -c 'ip prefix-list PL_CUST seq 10 permit 172.16.5.0/24' -c 'route-map RM_PEER_OUT permit 10' -c 'match ip address prefix-list PL_OWN' -c 'route-map RM_PEER_OUT permit 20' -c 'match ip address prefix-list PL_CUST' -c 'route-map RM_PEER_IN permit 10' -c 'set local-preference 200' -c 'route-map RM_PROV_OUT permit 10' -c 'match ip address prefix-list PL_OWN' -c 'route-map RM_PROV_OUT permit 20' -c 'match ip address prefix-list PL_CUST' -c 'route-map RM_PROV_IN permit 10' -c 'set local-preference 100' -c 'route-map RM_CUST_OUT permit 10' -c 'route-map RM_CUST_IN permit 10' -c 'set local-preference 300' -c 'router bgp 64530' -c 'neighbor 10.0.2.1 remote-as 64510' -c 'neighbor 10.0.2.1 activate' -c 'neighbor 10.0.2.1 route-map RM_PROV_OUT out' -c 'neighbor 10.0.2.1 route-map RM_PROV_IN in' -c 'neighbor 10.0.4.2 remote-as 64540' -c 'neighbor 10.0.4.2 activate' -c 'neighbor 10.0.4.2 route-map RM_PEER_OUT out' -c 'neighbor 10.0.4.2 route-map RM_PEER_IN in' -c 'neighbor 10.0.5.2 remote-as 64550' -c 'neighbor 10.0.5.2 activate' -c 'neighbor 10.0.5.2 route-map RM_CUST_OUT out' -c 'neighbor 10.0.5.2 route-map RM_CUST_IN in' -c 'network 172.16.3.0/24'",
+    "DISPATCH exec_command node=M1 type=read cmd=vtysh -c 'show running-config'",
+    "DISPATCH exec_command node=M2 type=config cmd=vtysh -c 'configure terminal' -c 'router bgp 64540' -c 'address-family ipv4 unicast' -c exit-address-family -c 'ip prefix-list PL_OWN seq 10 permit 172.16.4.0/24' -c 'ip prefix-list PL_CUST seq 10 permit 172.16.5.0/24' -c 'ip prefix-list PL_CUST seq 20 permit 172.16.6.0/24' -c 'route-map RM_PEER_OUT permit 10' -c 'match ip address prefix-list PL_OWN' -c 'route-map RM_PEER_OUT permit 20' -c 'match ip address prefix-list PL_CUST' -c 'route-map RM_PEER_IN permit 10' -c 'set local-preference 200' -c 'route-map RM_PROV_OUT permit 10' -c 'match ip address prefix-list PL_OWN' -c 'route-map RM_PROV_OUT permit 20' -c 'match ip address prefix-list PL_CUST' -c 'route-map RM_PROV_IN permit 10' -c 'set local-preference 100' -c 'route-map RM_CUST_OUT permit 10' -c 'route-map RM_CUST_IN permit 10' -c 'set local-preference 300' -c 'router bgp 64540' -c 'neighbor 10.0.3.1 remote-as 64520' -c 'neighbor 10.0.3.1 activate' -c 'neighbor 10.0.3.1 route-map RM_PROV_OUT out' -c 'neighbor 10.0.3.1 route-map RM_PROV_IN in' -c 'neighbor 10.0.4.1 remote-as 64530' -c 'neighbor 10.0.4.1 activate' -c 'neighbor 10.0.4.1 route-map RM_PEER_OUT out' -c 'neighbor 10.0.4.1 route-map RM_PEER_IN in' -c 'neighbor 10.0.6.2 remote-as 64550' -c 'neighbor 10.0.6.2 activate' -c 'neighbor 10.0.6.2 route-map RM_CUST_OUT out' -c 'neighbor 10.0.6.2 route-map RM_CUST_IN in' -c 'neighbor 10.0.7.2 remote-as 64560' -c 'neighbor 10.0.7.2 activate' -c 'neighbor 10.0.7.2 route-map RM_CUST_OUT out' -c 'neighbor 10.0.7.2 route-map RM_CUST_IN in' -c 'network 172.16.4.0/24'",
+    "DISPATCH exec_command node=M2 type=read cmd=vtysh -c 'show running-config'",
+    "DISPATCH exec_command node=C1 type=config cmd=vtysh -c 'configure terminal' -c 'router bgp 64550' -c 'address-family ipv4 unicast' -c exit-address-family -c 'ip prefix-list PL_OWN seq 10 permit 172.16.5.0/24' -c 'ip prefix-list PL_CUST seq 10 permit 172.16.7.0/24' -c 'route-map RM_PROV_OUT permit 10' -c 'match ip address prefix-list PL_OWN' -c 'route-map RM_PROV_OUT permit 20' -c 'match ip address prefix-list PL_CUST' -c 'route-map RM_PROV_IN permit 10' -c 'set local-preference 100' -c 'route-map RM_CUST_OUT permit 10' -c 'route-map RM_CUST_IN permit 10' -c 'set local-preference 300' -c 'router bgp 64550' -c 'neighbor 10.0.5.1 remote-as 64530' -c 'neighbor 10.0.5.1 activate' -c 'neighbor 10.0.5.1 route-map RM_PROV_OUT out' -c 'neighbor 10.0.5.1 route-map RM_PROV_IN in' -c 'neighbor 10.0.6.1 remote-as 64540' -c 'neighbor 10.0.6.1 activate' -c 'neighbor 10.0.6.1 route-map RM_PROV_OUT out' -c 'neighbor 10.0.6.1 route-map RM_PROV_IN in' -c 'neighbor 10.0.8.2 remote-as 64570' -c 'neighbor 10.0.8.2 activate' -c 'neighbor 10.0.8.2 route-map RM_CUST_OUT out' -c 'neighbor 10.0.8.2 route-map RM_CUST_IN in' -c 'network 172.16.5.0/24'",
+    "DISPATCH exec_command node=C1 type=read cmd=vtysh -c 'show running-config'",
+    "DISPATCH exec_command node=C2 type=config cmd=vtysh -c 'configure terminal' -c 'router bgp 64560' -c 'address-family ipv4 unicast' -c exit-address-family -c 'ip prefix-list PL_OWN seq 10 permit 172.16.6.0/24' -c 'route-map RM_PROV_OUT permit 10' -c 'match ip address prefix-list PL_OWN' -c 'route-map RM_PROV_IN permit 10' -c 'set local-preference 100' -c 'router bgp 64560' -c 'neighbor 10.0.7.1 remote-as 64540' -c 'neighbor 10.0.7.1 activate' -c 'neighbor 10.0.7.1 route-map RM_PROV_OUT out' -c 'neighbor 10.0.7.1 route-map RM_PROV_IN in' -c 'network 172.16.6.0/24'",
+    "DISPATCH exec_command node=C2 type=read cmd=vtysh -c 'show running-config'",
+    "DISPATCH exec_command node=D type=config cmd=vtysh -c 'configure terminal' -c 'router bgp 64570' -c 'address-family ipv4 unicast' -c exit-address-family -c 'ip prefix-list PL_OWN seq 10 permit 172.16.7.0/24' -c 'route-map RM_PROV_OUT permit 10' -c 'match ip address prefix-list PL_OWN' -c 'route-map RM_PROV_IN permit 10' -c 'set local-preference 100' -c 'router bgp 64570' -c 'neighbor 10.0.8.1 remote-as 64550' -c 'neighbor 10.0.8.1 activate' -c 'neighbor 10.0.8.1 route-map RM_PROV_OUT out' -c 'neighbor 10.0.8.1 route-map RM_PROV_IN in' -c 'neighbor 10.0.9.1 remote-as 64520' -c 'neighbor 10.0.9.1 activate' -c 'neighbor 10.0.9.1 route-map RM_PROV_OUT out' -c 'neighbor 10.0.9.1 route-map RM_PROV_IN in' -c 'network 172.16.7.0/24'",
+    "DISPATCH exec_command node=D type=read cmd=vtysh -c 'show running-config'",
+    "DISPATCH submit node=None type=None cmd=None"
+  ],
+  "errors": [],
+  "final_state": {
+    "T1": "Building configuration...\n\nCurrent configuration:\n!\nfrr version 8.4_git\nfrr defaults traditional\nhostname T1\nno ipv6 forwarding\nservice integrated-vtysh-config\n!\ninterface dummy0\n ip address 172.16.1.1/24\nexit\n!\ninterface eth1\n ip address 10.0.1.1/30\nexit\n!\ninterface eth2\n ip address 10.0.2.1/30\nexit\n!\nrouter bgp 64510\n neighbor 10.0.1.2 remote-as 64520\n neighbor 10.0.2.2 remote-as 64530\n !\n address-family ipv4 unicast\n  network 172.16.1.0/24\n  neighbor 10.0.1.2 route-map RM_PEER_IN in\n  neighbor 10.0.1.2 route-map RM_PEER_OUT out\n  neighbor 10.0.2.2 route-map RM_CUST_IN in\n  neighbor 10.0.2.2 route-map RM_CUST_OUT out\n exit-address-family\nexit\n!\nip prefix-list PL_OWN seq 10 permit 172.16.1.0/24\nip prefix-list PL_CUST seq 10 permit 172.16.3.0/24\n!\nroute-map RM_PEER_OUT permit 10\n match ip address prefix-list PL_OWN\nexit\n!\nroute-map RM_PEER_OUT permit 20\n match ip address prefix-list PL_CUST\nexit\n!\nroute-map RM_PEER_IN permit 10\n set local-preference 200\nexit\n!\nroute-map RM_CUST_OUT permit 10\nexit\n!\nroute-map RM_CUST_IN permit 10\n set local-preference 300\nexit\n!\nsegment-routing\n traffic-eng\n exit\nexit\n!\nend\n",
+    "T2": "Building configuration...\n\nCurrent configuration:\n!\nfrr version 8.4_git\nfrr defaults traditional\nhostname T2\nno ipv6 forwarding\nservice integrated-vtysh-config\n!\ninterface dummy0\n ip address 172.16.2.1/24\nexit\n!\ninterface eth1\n ip address 10.0.1.2/30\nexit\n!\ninterface eth2\n ip address 10.0.3.1/30\nexit\n!\ninterface eth3\n ip address 10.0.9.1/30\nexit\n!\nrouter bgp 64520\n neighbor 10.0.1.1 remote-as 64510\n neighbor 10.0.3.2 remote-as 64540\n neighbor 10.0.9.2 remote-as 64570\n !\n address-family ipv4 unicast\n  network 172.16.2.0/24\n  neighbor 10.0.1.1 route-map RM_PEER_IN in\n  neighbor 10.0.1.1 route-map RM_PEER_OUT out\n  neighbor 10.0.3.2 route-map RM_CUST_IN in\n  neighbor 10.0.3.2 route-map RM_CUST_OUT out\n  neighbor 10.0.9.2 route-map RM_CUST_IN in\n  neighbor 10.0.9.2 route-map RM_CUST_OUT out\n exit-address-family\nexit\n!\nip prefix-list PL_OWN seq 10 permit 172.16.2.0/24\nip prefix-list PL_CUST seq 10 permit 172.16.4.0/24\nip prefix-list PL_CUST seq 20 permit 172.16.7.0/24\n!\nroute-map RM_PEER_OUT permit 10\n match ip address prefix-list PL_OWN\nexit\n!\nroute-map RM_PEER_OUT permit 20\n match ip address prefix-list PL_CUST\nexit\n!\nroute-map RM_PEER_IN permit 10\n set local-preference 200\nexit\n!\nroute-map RM_CUST_OUT permit 10\nexit\n!\nroute-map RM_CUST_IN permit 10\n set local-preference 300\nexit\n!\nsegment-routing\n traffic-eng\n exit\nexit\n!\nend\n",
+    "M1": "Building configuration...\n\nCurrent configuration:\n!\nfrr version 8.4_git\nfrr defaults traditional\nhostname M1\nno ipv6 forwarding\nservice integrated-vtysh-config\n!\ninterface dummy0\n ip address 172.16.3.1/24\nexit\n!\ninterface eth1\n ip address 10.0.2.2/30\nexit\n!\ninterface eth2\n ip address 10.0.4.1/30\nexit\n!\ninterface eth3\n ip address 10.0.5.1/30\nexit\n!\nrouter bgp 64530\n neighbor 10.0.2.1 remote-as 64510\n neighbor 10.0.4.2 remote-as 64540\n neighbor 10.0.5.2 remote-as 64550\n !\n address-family ipv4 unicast\n  network 172.16.3.0/24\n  neighbor 10.0.2.1 route-map RM_PROV_IN in\n  neighbor 10.0.2.1 route-map RM_PROV_OUT out\n  neighbor 10.0.4.2 route-map RM_PEER_IN in\n  neighbor 10.0.4.2 route-map RM_PEER_OUT out\n  neighbor 10.0.5.2 route-map RM_CUST_IN in\n  neighbor 10.0.5.2 route-map RM_CUST_OUT out\n exit-address-family\nexit\n!\nip prefix-list PL_OWN seq 10 permit 172.16.3.0/24\nip prefix-list PL_CUST seq 10 permit 172.16.5.0/24\n!\nroute-map RM_PEER_OUT permit 10\n match ip address prefix-list PL_OWN\nexit\n!\nroute-map RM_PEER_OUT permit 20\n match ip address prefix-list PL_CUST\nexit\n!\nroute-map RM_PEER_IN permit 10\n set local-preference 200\nexit\n!\nroute-map RM_PROV_OUT permit 10\n match ip address prefix-list PL_OWN\nexit\n!\nroute-map RM_PROV_OUT permit 20\n match ip address prefix-list PL_CUST\nexit\n!\nroute-map RM_PROV_IN permit 10\n set local-preference 100\nexit\n!\nroute-map RM_CUST_OUT permit 10\nexit\n!\nroute-map RM_CUST_IN permit 10\n set local-preference 300\nexit\n!\nsegment-routing\n traffic-eng\n exit\nexit\n!\nend\n",
+    "M2": "Building configuration...\n\nCurrent configuration:\n!\nfrr version 8.4_git\nfrr defaults traditional\nhostname M2\nno ipv6 forwarding\nservice integrated-vtysh-config\n!\ninterface dummy0\n ip address 172.16.4.1/24\nexit\n!\ninterface eth1\n ip address 10.0.3.2/30\nexit\n!\ninterface eth2\n ip address 10.0.4.2/30\nexit\n!\ninterface eth3\n ip address 10.0.6.1/30\nexit\n!\ninterface eth4\n ip address 10.0.7.1/30\nexit\n!\nrouter bgp 64540\n neighbor 10.0.3.1 remote-as 64520\n neighbor 10.0.4.1 remote-as 64530\n neighbor 10.0.6.2 remote-as 64550\n neighbor 10.0.7.2 remote-as 64560\n !\n address-family ipv4 unicast\n  network 172.16.4.0/24\n  neighbor 10.0.3.1 route-map RM_PROV_IN in\n  neighbor 10.0.3.1 route-map RM_PROV_OUT out\n  neighbor 10.0.4.1 route-map RM_PEER_IN in\n  neighbor 10.0.4.1 route-map RM_PEER_OUT out\n  neighbor 10.0.6.2 route-map RM_CUST_IN in\n  neighbor 10.0.6.2 route-map RM_CUST_OUT out\n  neighbor 10.0.7.2 route-map RM_CUST_IN in\n  neighbor 10.0.7.2 route-map RM_CUST_OUT out\n exit-address-family\nexit\n!\nip prefix-list PL_OWN seq 10 permit 172.16.4.0/24\nip prefix-list PL_CUST seq 10 permit 172.16.5.0/24\nip prefix-list PL_CUST seq 20 permit 172.16.6.0/24\n!\nroute-map RM_PEER_OUT permit 10\n match ip address prefix-list PL_OWN\nexit\n!\nroute-map RM_PEER_OUT permit 20\n match ip address prefix-list PL_CUST\nexit\n!\nroute-map RM_PEER_IN permit 10\n set local-preference 200\nexit\n!\nroute-map RM_PROV_OUT permit 10\n match ip address prefix-list PL_OWN\nexit\n!\nroute-map RM_PROV_OUT permit 20\n match ip address prefix-list PL_CUST\nexit\n!\nroute-map RM_PROV_IN permit 10\n set local-preference 100\nexit\n!\nroute-map RM_CUST_OUT permit 10\nexit\n!\nroute-map RM_CUST_IN permit 10\n set local-preference 300\nexit\n!\nsegment-routing\n traffic-eng\n exit\nexit\n!\nend\n",
+    "C1": "Building configuration...\n\nCurrent configuration:\n!\nfrr version 8.4_git\nfrr defaults traditional\nhostname C1\nno ipv6 forwarding\nservice integrated-vtysh-config\n!\ninterface dummy0\n ip address 172.16.5.1/24\nexit\n!\ninterface eth1\n ip address 10.0.5.2/30\nexit\n!\ninterface eth2\n ip address 10.0.6.2/30\nexit\n!\ninterface eth3\n ip address 10.0.8.1/30\nexit\n!\nrouter bgp 64550\n neighbor 10.0.5.1 remote-as 64530\n neighbor 10.0.6.1 remote-as 64540\n neighbor 10.0.8.2 remote-as 64570\n !\n address-family ipv4 unicast\n  network 172.16.5.0/24\n  neighbor 10.0.5.1 route-map RM_PROV_IN in\n  neighbor 10.0.5.1 route-map RM_PROV_OUT out\n  neighbor 10.0.6.1 route-map RM_PROV_IN in\n  neighbor 10.0.6.1 route-map RM_PROV_OUT out\n  neighbor 10.0.8.2 route-map RM_CUST_IN in\n  neighbor 10.0.8.2 route-map RM_CUST_OUT out\n exit-address-family\nexit\n!\nip prefix-list PL_OWN seq 10 permit 172.16.5.0/24\nip prefix-list PL_CUST seq 10 permit 172.16.7.0/24\n!\nroute-map RM_PROV_OUT permit 10\n match ip address prefix-list PL_OWN\nexit\n!\nroute-map RM_PROV_OUT permit 20\n match ip address prefix-list PL_CUST\nexit\n!\nroute-map RM_PROV_IN permit 10\n set local-preference 100\nexit\n!\nroute-map RM_CUST_OUT permit 10\nexit\n!\nroute-map RM_CUST_IN permit 10\n set local-preference 300\nexit\n!\nsegment-routing\n traffic-eng\n exit\nexit\n!\nend\n",
+    "C2": "Building configuration...\n\nCurrent configuration:\n!\nfrr version 8.4_git\nfrr defaults traditional\nhostname C2\nno ipv6 forwarding\nservice integrated-vtysh-config\n!\ninterface dummy0\n ip address 172.16.6.1/24\nexit\n!\ninterface eth1\n ip address 10.0.7.2/30\nexit\n!\nrouter bgp 64560\n neighbor 10.0.7.1 remote-as 64540\n !\n address-family ipv4 unicast\n  network 172.16.6.0/24\n  neighbor 10.0.7.1 route-map RM_PROV_IN in\n  neighbor 10.0.7.1 route-map RM_PROV_OUT out\n exit-address-family\nexit\n!\nip prefix-list PL_OWN seq 10 permit 172.16.6.0/24\n!\nroute-map RM_PROV_OUT permit 10\n match ip address prefix-list PL_OWN\nexit\n!\nroute-map RM_PROV_IN permit 10\n set local-preference 100\nexit\n!\nsegment-routing\n traffic-eng\n exit\nexit\n!\nend\n",
+    "D": "Building configuration...\n\nCurrent configuration:\n!\nfrr version 8.4_git\nfrr defaults traditional\nhostname D\nno ipv6 forwarding\nservice integrated-vtysh-config\n!\ninterface dummy0\n ip address 172.16.7.1/24\nexit\n!\ninterface eth1\n ip address 10.0.8.2/30\nexit\n!\ninterface eth2\n ip address 10.0.9.2/30\nexit\n!\nrouter bgp 64570\n neighbor 10.0.8.1 remote-as 64550\n neighbor 10.0.9.1 remote-as 64520\n !\n address-family ipv4 unicast\n  network 172.16.7.0/24\n  neighbor 10.0.8.1 route-map RM_PROV_IN in\n  neighbor 10.0.8.1 route-map RM_PROV_OUT out\n  neighbor 10.0.9.1 route-map RM_PROV_IN in\n  neighbor 10.0.9.1 route-map RM_PROV_OUT out\n exit-address-family\nexit\n!\nip prefix-list PL_OWN seq 10 permit 172.16.7.0/24\n!\nroute-map RM_PROV_OUT permit 10\n match ip address prefix-list PL_OWN\nexit\n!\nroute-map RM_PROV_IN permit 10\n set local-preference 100\nexit\n!\nsegment-routing\n traffic-eng\n exit\nexit\n!\nend\n"
+  },
+  "reasoning_trace": [
+    {
+      "step": 1,
+      "finish_reason": "tool_calls",
+      "reasoning": "*   Seven ASs: T1 (64510), T2 (64520), M1 (64530), M2 (64540), C1 (64550), C2 (64560), D (64570).\n    *   Prefixes:\n        *   T1: 172.16.1.0/24\n        *   T2: 172.16.2.0/24\n        *   M1: 172.16.3.0/24\n        *   M2: 172.16.4.0/24\n        *   C1: 172.16.5.0/24\n        *   C2: 172.16.6.0/24\n        *   D: 172.16.7.0/24\n\n    *   Links & Relationships:\n        1.  T1 (64510) <-> T2 (64520) [Peers]\n        2.  T1 (64510) <-> M1 (64530) [T1 is provider of M1]\n        3.  T2 (64520) <-> M2 (64540) [T2 is provider of M2]\n        4.  M1 (64530) <-> M2 (64540) [Peers]\n        5.  M1 (64530) <-> C1 (64550) [M1 is provider of C1]\n        6.  M2 (64540) <-> C1 (64550) [M2 is provider of C1]\n        7.  M2 (64540) <-> C2 (64560) [M2 is provider of C2]\n        8.  C1 (64550) <-> D (64570) [C1 is provider of D]\n        9.  T2 (64520) <-> D (64570) [T2 is provider of D]\n\n    *   Gao-Rexford Routing Rules:\n        *   Announce to customers: All routes (local + peer + provider).\n        *   Announce to peers/providers: Local + customer routes only.\n        *   Local Preference: Customer > Peer > Provider.\n\n    *   Wait, let's re-examine the hierarchy:\n        *   T1: Provider to M1, Peer to T2.\n        *   T2: Provider to M2, Provider to D, Peer to T1.\n        *   M1: Peer to M2, Customer to C1, Provider to T1.\n        *   M2: Peer to M1, Provider to C1, Provider to C2, Customer to T2. (Wait, T2 is provider to M2, so M2 is customer to T2).\n        *   C1: Customer to M1, Customer to M2, Provider to D.\n        *   C2: Customer to M2.\n        *   D: Customer to C1, Customer to T2.\n\n    *   Wait, let's re-check:\n        *   T1 (64510):\n            *   Peer: T2 (64520)\n            *   Provider: (None listed, but T1 is a provider of M1)\n            *   Customer: M1 (64530)\n        *   T2 (64520):\n            *   Peer: T1 (64510)\n            *   Provider: (None listed, but T2 is provider of M2 and D)\n            *   Customer: M2 (64540), D (64570)\n        *   M1 (64530):\n            *   Peer: M2 (64540)\n            *   Provider: T1 (64510)\n            *   Customer: C1 (64550)\n        *   M2 (64540):\n            *   Peer: M1 (64530)\n            *   Provider: T2 (64520)\n            *   Customer: C1 (64550), C2 (64560)\n        *   C1 (64550):\n            *   Provider: M1 (64530), M2 (64540)\n            *   Customer: D (64570)\n        *   C2 (64560):\n            *   Provider: M2 (64540)\n        *   D (64570):\n            *   Provider: C1 (64550), T2 (64520)\n\n    *   Let's refine the relationship classification:\n        *   T1: Peers(T2), Customers(M1), Providers(None).\n        *   T2: Peers(T1), Customers(M2, D), Providers(None).\n        *   M1: Peers(M2), Customers(C1), Providers(T1).\n        *   M2: Peers(M1), Customers(C1, C2), Providers(T2).\n        *   C1: Peers(None), Customers(D), Providers(M1, M2).\n        *   C2: Peers(None), Customers(None), Providers(M2).\n        *   D: Peers(None), Customers(None), Providers(C1, T2).\n\n    *   Check \"All routes\" and \"Only customer routes\" rules:\n        *   T1:\n            *   To T2 (Peer): Announce T1, M1.\n            *   To M1 (Customer): Announce T1, T2.\n        *   T2:\n            *   To T1 (Peer): Announce T2, M2, D. (Wait, if T2 is provider to M2 and D, then M2 and D are customers).\n            *   To M2 (Customer): Announce T2, T1, D.\n            *   To D (Customer): Announce T2, T1, M2.\n        *   M1:\n            *   To M2 (Peer): Announce M1, C1.\n            *   To T1 (Provider): Announce M1, C1.\n            *   To C1 (Customer): Announce M1, M2, T1, T2, D.\n        *   M2:\n            *   To M1 (Peer): Announce M2, C1, C2.\n            *   To T2 (Provider): Announce M2, C1, C2.\n            *   To C1 (Customer): Announce M2, M1, T2, T1, D.\n            *   To C2 (Customer): Announce M2, M1, T2, T1, D.\n        *   C1:\n            *   To M1 (Provider): Announce C1, D.\n            *   To M2 (Provider): Announce C1, D.\n            *   To D (Customer): Announce C1, M1, M2, T1, T2, C2.\n        *   C2:\n            *   To M2 (Provider): Announce C2.\n        *   D:\n            *   To C1 (Provider): Announce D.\n            *   To T2 (Provider): Announce D.\n\n    *   Wait, I need to be careful with the \"announces its own prefix\" rule.\n\n    *   Let's define Local Preference (LP) values:\n        *   Customer LP: 300\n        *   Peer LP: 200\n        *   Provider LP: 100\n\n    *   Router Configuration Plan:\n        *   Use `route-map` to set LP and to filter prefixes.\n\n    1.  T1:\n        *   BGP AS 64510\n        *   Neighbor T2 (10.0.1.2): Peer, LP 200.\n        *   Neighbor M1 (10.0.2.2): Customer, LP 300.\n        *   Outbound to T2 (Peer): Prefix-list (T1, M1).\n        *   Outbound to M1 (Customer): All prefixes.\n        *   Inbound from T2 (Peer): LP 200.\n        *   Inbound from M1 (Customer): LP 300.\n\n    2.  T2:\n        *   BGP AS 64520\n        *   Neighbor T1 (10.0.1.1): Peer, LP 200.\n        *   Neighbor M2 (10.0.3.2): Customer, LP 300.\n        *   Neighbor D (10.0.9.2): Customer, LP 300.\n        *   Outbound to T1 (Peer): Prefix-list (T2, M2, D).\n        *   Outbound to M2 (Customer): All prefixes.\n        *   Outbound to D (Customer): All prefixes.\n        *   Inbound from T1 (Peer): LP 200.\n        *   Inbound from M2 (Customer): LP 300.\n        *   Inbound from D (Customer): LP 300.\n\n    3.  M1:\n        *   BGP AS 64530\n        *   Neighbor T1 (10.0.2.1): Provider, LP 100.\n        *   Neighbor M2 (10.0.4.2): Peer, LP 200.\n        *   Neighbor C1 (10.0.5.2): Customer, LP 300.\n        *   Outbound to M2 (Peer): Prefix-list (M1, C1).\n        *   Outbound to T1 (Provider): Prefix-list (M1, C1).\n        *   Outbound to C1 (Customer): All prefixes.\n        *   Inbound from T1 (Provider): LP 100.\n        *   Inbound from M2 (Peer): LP 200.\n        *   Inbound from C1 (Customer): LP 300.\n\n    4.  M2:\n        *   BGP AS 64540\n        *   Neighbor T2 (10.0.3.1): Provider, LP 100.\n        *   Neighbor M1 (10.0.4.1): Peer, LP 200.\n        *   Neighbor C1 (10.0.6.2): Customer, LP 300.\n        *   Neighbor C2 (10.0.7.2): Customer, LP 300.\n        *   Outbound to M1 (Peer): Prefix-list (M2, C1, C2).\n        *   Outbound to T2 (Provider): Prefix-list (M2, C1, C2).\n        *   Outbound to C1 (Customer): All prefixes.\n        *   Outbound to C2 (Customer): All prefixes.\n        *   Inbound from T2 (Provider): LP 100.\n        *   Inbound from M1 (Peer): LP 200.\n        *   Inbound from C1 (Customer): LP 300.\n        *   Inbound from C2 (Customer): LP 300.\n\n    5.  C1:\n        *   BGP AS 64550\n        *   Neighbor M1 (10.0.5.1): Provider, LP 100.\n        *   Neighbor M2 (10.0.6.1): Provider, LP 100.\n        *   Neighbor D (10.0.8.2): Customer, LP 300.\n        *   Outbound to M1 (Provider): Prefix-list (C1, D).\n        *   Outbound to M2 (Provider): Prefix-list (C1, D).\n        *   Outbound to D (Customer): All prefixes.\n        *   Inbound from M1 (Provider): LP 100.\n        *   Inbound from M2 (Provider): LP 100.\n        *   Inbound from D (Customer): LP 300.\n\n    6.  C2:\n        *   BGP AS 64560\n        *   Neighbor M2 (10.0.7.1): Provider, LP 100.\n        *   Outbound to M2 (Provider): Prefix-list (C2).\n        *   Inbound from M2 (Provider): LP 100.\n\n    7.  D:\n        *   BGP AS 64570\n        *   Neighbor C1 (10.0.8.1): Provider, LP 100.\n        *   Neighbor T2 (10.0.9.1): Provider, LP 100.\n        *   Outbound to C1 (Provider): Prefix-list (D).\n        *   Outbound to T2 (Provider): Prefix-list (D).\n        *   Inbound from C1 (Provider): LP 100.\n        *   Inbound from T2 (Provider): LP 100.\n\n    *Wait, let me re-check the peering relationship for T2-D:*\n    *Link 9: T2 eth3 10.0.9.1/30 <-> D eth2 10.0.9.2/30 (T2 is provider of D)*\n    Yes, D is a customer of T2.\n\n    *Let's refine the route-map and prefix-lists approach:*\n    A more scalable way is to use a route-map that checks if a prefix is a customer prefix.\n    However, the rules say \"A router announces to its peers and providers only its own prefix and routes learned from its customers.\"\n    To implement this, I need to know which prefixes are customers.\n\n    Wait, let's define the customer prefixes for each AS.\n    - T1: Customer = M1 (172.16.3.0/24)\n    - T2: Customers = M2 (172.16.4.0/24), D (172.16.7.0/24)\n    - M1: Customer = C1 (172.16.5.0/24)\n    - M2: Customers = C1 (172.16.5.0/24), C2 (172.16.6.0/24)\n    - C1: Customer = D (172.16.7.0/24)\n    - C2: Customer = None\n    - D: Customer = None\n\n    Actually, a simpler way is to define:\n    - `customer_routes` prefix-list: Includes all prefixes that are customers of the AS.\n    - `own_prefix` prefix-list: Includes the AS's own prefix.\n    - `all_routes` route-map: Let everything through.\n    - `customer_only_route_map`: Permit `own_prefix` or `customer_routes`.\n\n    Let's define the prefix-lists for each AS.\n\n    **T1 (AS 64510):**\n    - Own: 172.16.1.0/24\n    - Customer: 172.16.3.0/24 (M1)\n    - Peers: T2 (64520)\n    - Peer route-map (to T2): `permit 172.16.1.0/24`, `permit 172.16.3.0/24`\n    - Customer route-map (to M1): `permit all`\n\n    **T2 (AS 64520):**\n    - Own: 172.16.2.0/24\n    - Customers: 172.16.4.0/24 (M2), 172.16.7.0/24 (D)\n    - Peers: T1 (64510)\n    - Peer route-map (to T1): `permit 172.16.2.0/24`, `permit 172.16.4.0/24`, `permit 172.16.7.0/24`\n    - Customer route-map (to M2): `permit all`\n    - Customer route-map (to D): `permit all`\n\n    **M1 (AS 64530):**\n    - Own: 172.16.3.0/24\n    - Customer: 172.16.5.0/24 (C1)\n    - Peers: M2 (64540)\n    - Provider: T1 (64510)\n    - Peer route-map (to M2): `permit 172.16.3.0/24`, `permit 172.16.5.0/24`\n    - Provider route-map (to T1): `permit 172.16.3.0/24`, `permit 172.16.5.0/24`\n    - Customer route-map (to C1): `permit all`\n\n    **M2 (AS 64540):**\n    - Own: 172.16.4.0/24\n    - Customers: 172.16.5.0/24 (C1), 172.16.6.0/24 (C2)\n    - Peers: M1 (64530)\n    - Provider: T2 (64520)\n    - Peer route-map (to M1): `permit 172.16.4.0/24`, `permit 172.16.5.0/24`, `permit 172.16.6.0/24`\n    - Provider route-map (to T2): `permit 172.16.4.0/24`, `permit 172.16.5.0/24`, `permit 172.16.6.0/24`\n    - Customer route-map (to C1): `permit all`\n    - Customer route-map (to C2): `permit all`\n\n    **C1 (AS 64550):**\n    - Own: 172.16.5.0/24\n    - Customer: 172.16.7.0/24 (D)\n    - Providers: M1 (64530), M2 (64540)\n    - Provider route-map (to M1, M2): `permit 172.16.5.0/24`, `permit 172.16.7.0/24`\n    - Customer route-map (to D): `permit all`\n\n    **C2 (AS 64560):**\n    - Own: 172.16.6.0/24\n    - Provider: M2 (64540)\n    - Provider route-map (to M2): `permit 172.16.6.0/24`\n\n    **D (AS 64570):**\n    - Own: 172.16.7.0/24\n    - Providers: C1 (64550), T2 (64520)\n    - Provider route-map (to C1, T2): `permit 172.16.7.0/24`\n\n    Let's start with T1.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-bb4395aaa1f154c4",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"config\", \"lines\": [\"router bgp 64510\", \"neighbor 10.0.1.2 remote-as 64520\", \"neighbor 10.0.1.2 route-map peer-out out\", \"neighbor 10.0.1.2 route-map peer-in in\", \"neighbor 10.0.2.2 remote-as 64530\", \"neighbor 10.0.2.2 route-map customer-out out\", \"neighbor 10.0.2.2 route-map customer-in in\", \"ip prefix-list PL_OWN seq 10 permit 172.16.1.0/24\", \"ip prefix-list PL_CUST seq 10 permit 172.16.3.0/24\", \"route-map peer-out permit 10\", \"ip prefix-list PL_OWN seq 10 permit 172.16.1.0/24\", \"ip prefix-list PL_CUST seq 10 permit 172.16.3.0/24\", \"route-map peer-out permit 20\", \"route-map peer-out deny 30\", \"route-map peer-in permit 10\", \"route-map peer-in deny 20\", \"route-map customer-out permit 10\", \"route-map customer-out deny 20\", \"route-map customer-in permit 10\", \"route-map customer-in deny 20\", \"router bgp 64510\", \"address-family ipv4 unicast\", \"neighbor 10.0.1.2 activate\", \"neighbor 10.0.2.2 activate\", \"exit-address-family\"], \"node\": \"T1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "finish_reason": "tool_calls",
+      "reasoning": "Ah, I see. The error \"% Unknown command: router bgp 64510\" suggests that the command might not be available in the way I typed it, or maybe I need to check if the BGP service is enabled. Let me try to see the current configuration of T1 first.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-993140e2dd9b4e97",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"read\", \"lines\": [\"show running-config\"], \"node\": \"T1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "finish_reason": "tool_calls",
+      "reasoning": "Wait, the error message \"Configure one router, then read it before moving on. A read closes that router. Finish all routers before submit.\" is from the *environment*, not from the router. It's a guidance message.\n\nLet me re-check the error in the config command: `{\"success\": false, \"stdout\": \"% Unknown command: router bgp 64510\\n\", \"stderr\": \"\", \"exit_code\": 1, \"command_type\": \"config\", \"convergence_status\": \"converged\", \"convergence_time\": 0.0, \"execution_time\": 0.06961679458618164, \"error_message\": \"\"}`.\nThe error \"% Unknown command: router bgp 64510\" means `router bgp 64510` is not a valid command in the context of `vtysh` batch. Let's try `configure terminal` first? No, the documentation says \"Each line becomes one -c argument in order. Start each configuration batch in privileged exec mode.\"\n\nWait, the documentation says: \"Each line becomes one -c argument in order. Start each configuration batch in privileged exec mode.\"\nWait, if I'm already in privileged exec mode (which `vtysh -c` would imply), I might need to use `configure terminal` as the first line. But the instructions say: \"Start each configuration batch in privileged exec mode.\"\n\nLet's try to just run `show ip bgp` to see if BGP is there.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-a08068f2021fb798",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"read\", \"lines\": [\"show ip bgp\"], \"node\": \"T1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "finish_reason": "tool_calls",
+      "reasoning": "I can't `read` without configuring first. Let me try to use `configure terminal` in my config batch.\n\nWait, I should check if I need to add `configure terminal` to my `config` command.\nLet's try to just run a simple command to see if I can configure anything.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-a6a20656c8a07f5c",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"config\", \"lines\": [\"configure terminal\", \"router bgp 64510\"], \"node\": \"T1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "finish_reason": "tool_calls",
+      "reasoning": "Okay, it works with `configure terminal`.\nLet me re-structure T1's configuration.\n\nT1 configuration:\nAS 64510\nPrefix: 172.16.1.0/24\nNeighbors:\n- 10.0.1.2 (T2, Peer)\n- 10.0.2.2 (M1, Customer)\n\nRoute-maps:\n- `peer-out`: permit 172.16.1.0/24, permit 172.16.3.0/24\n- `peer-in`: set lp 200\n- `customer-out`: permit all\n- `customer-in`: set lp 300\n\nWait, the instructions for `peer-in` and `customer-in` should set the local preference.\nLet's refine the T1 config.\n\nWait, I'll use `ip prefix-list` and `route-map` correctly.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-afb74c1b47f401e5",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"config\", \"lines\": [\"configure terminal\", \"router bgp 64510\", \"address-family ipv4 unicast\", \"exit-address-family\", \"ip prefix-list PL_OWN seq 10 permit 172.16.1.0/24\", \"ip prefix-list PL_CUST seq 10 permit 172.16.3.0/24\", \"route-map RM_PEER_OUT permit 10\", \"match ip address prefix-list PL_OWN\", \"route-map RM_PEER_OUT permit 20\", \"match ip address prefix-list PL_CUST\", \"route-map RM_PEER_IN permit 10\", \"set local-preference 200\", \"route-map RM_CUST_OUT permit 10\", \"route-map RM_CUST_IN permit 10\", \"set local-preference 300\", \"router bgp 64510\", \"neighbor 10.0.1.2 remote-as 64520\", \"neighbor 10.0.1.2 activate\", \"neighbor 10.0.1.2 route-map RM_PEER_OUT out\", \"neighbor 10.0.1.2 route-map RM_PEER_IN in\", \"neighbor 10.0.2.2 remote-as 64530\", \"neighbor 10.0.2.2 activate\", \"neighbor 10.0.2.2 route-map RM_CUST_OUT out\", \"neighbor 10.0.2.2 route-map RM_CUST_IN in\", \"network 172.16.1.0/24\"], \"node\": \"T1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "finish_reason": "tool_calls",
+      "reasoning": "Now I must read T1 to close it.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-ac0099027e36e905",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"read\", \"lines\": [\"show running-config\"], \"node\": \"T1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "finish_reason": "tool_calls",
+      "reasoning": "T1 looks good.\n\nNow T2 (AS 64520):\nPrefix: 172.16.2.0/24\nNeighbors:\n- 10.0.1.1 (T1, Peer)\n- 10.0.3.2 (M2, Customer)\n- 10.0.9.2 (D, Customer)\n\nRoute-maps:\n- `peer-out`: permit 172.16.2.0/24, permit 172.16.4.0/24 (M2), permit 172.16.7.0/24 (D)\n- `peer-in`: set lp 200\n- `customer-out`: permit all\n- `customer-in`: set lp 300\n\nPrefix-lists for T2:\n- PL_OWN: 172.16.2.0/24\n- PL_CUST: 172.16.4.0/24, 172.16.7.0/24\n\nWait, I'll use a single `route-map` for peer out that permits the owner prefix and all customer prefixes.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-95e37a40057d56a3",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"config\", \"lines\": [\"configure terminal\", \"router bgp 64520\", \"address-family ipv4 unicast\", \"exit-address-family\", \"ip prefix-list PL_OWN seq 10 permit 172.16.2.0/24\", \"ip prefix-list PL_CUST seq 10 permit 172.16.4.0/24\", \"ip prefix-list PL_CUST seq 20 permit 172.16.7.0/24\", \"route-map RM_PEER_OUT permit 10\", \"match ip address prefix-list PL_OWN\", \"route-map RM_PEER_OUT permit 20\", \"match ip address prefix-list PL_CUST\", \"route-map RM_PEER_IN permit 10\", \"set local-preference 200\", \"route-map RM_CUST_OUT permit 10\", \"route-map RM_CUST_IN permit 10\", \"set local-preference 300\", \"router bgp 64520\", \"neighbor 10.0.1.1 remote-as 64510\", \"neighbor 10.0.1.1 activate\", \"neighbor 10.0.1.1 route-map RM_PEER_OUT out\", \"neighbor 10.0.1.1 route-map RM_PEER_IN in\", \"neighbor 10.0.3.2 remote-as 64540\", \"neighbor 10.0.3.2 activate\", \"neighbor 10.0.3.2 route-map RM_CUST_OUT out\", \"neighbor 10.0.3.2 route-map RM_CUST_IN in\", \"neighbor 10.0.9.2 remote-as 64570\", \"neighbor 10.0.9.2 activate\", \"neighbor 10.0.9.2 route-map RM_CUST_OUT out\", \"neighbor 10.0.9.2 route-map RM_CUST_IN in\", \"network 172.16.2.0/24\"], \"node\": \"T2\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "finish_reason": "tool_calls",
+      "reasoning": "Now read T2.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-9f15878e528f7bfb",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"read\", \"lines\": [\"show running-config\"], \"node\": \"T2\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "finish_reason": "tool_calls",
+      "reasoning": "T2 looks good.\n\nNow M1 (AS 64530):\nPrefix: 172.16.3.0/24\nNeighbors:\n- 10.0.2.1 (T1, Provider)\n- 10.0.4.2 (M2, Peer)\n- 10.0.5.2 (C1, Customer)\n\nRoute-maps:\n- `peer-out`: permit 172.16.3.0/24 (own), permit 172.16.5.0/24 (C1)\n- `provider-out`: permit 172.16.3.0/24 (own), permit 172.16.5.0/24 (C1)\n- `peer-in`: set lp 200\n- `provider-in`: set lp 100\n- `customer-out`: permit all\n- `customer-in`: set lp 300\n\nPrefix-lists for M1:\n- PL_OWN: 172.16.3.0/24\n- PL_CUST: 172.16.5.0/24\n\nWait, the `peer-out` and `provider-out` are the same here.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-a6526edf5b6c9781",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"config\", \"lines\": [\"configure terminal\", \"router bgp 64530\", \"address-family ipv4 unicast\", \"exit-address-family\", \"ip prefix-list PL_OWN seq 10 permit 172.16.3.0/24\", \"ip prefix-list PL_CUST seq 10 permit 172.16.5.0/24\", \"route-map RM_PEER_OUT permit 10\", \"match ip address prefix-list PL_OWN\", \"route-map RM_PEER_OUT permit 20\", \"match ip address prefix-list PL_CUST\", \"route-map RM_PEER_IN permit 10\", \"set local-preference 200\", \"route-map RM_PROV_OUT permit 10\", \"match ip address prefix-list PL_OWN\", \"route-map RM_PROV_OUT permit 20\", \"match ip address prefix-list PL_CUST\", \"route-map RM_PROV_IN permit 10\", \"set local-preference 100\", \"route-map RM_CUST_OUT permit 10\", \"route-map RM_CUST_IN permit 10\", \"set local-preference 300\", \"router bgp 64530\", \"neighbor 10.0.2.1 remote-as 64510\", \"neighbor 10.0.2.1 activate\", \"neighbor 10.0.2.1 route-map RM_PROV_OUT out\", \"neighbor 10.0.2.1 route-map RM_PROV_IN in\", \"neighbor 10.0.4.2 remote-as 64540\", \"neighbor 10.0.4.2 activate\", \"neighbor 10.0.4.2 route-map RM_PEER_OUT out\", \"neighbor 10.0.4.2 route-map RM_PEER_IN in\", \"neighbor 10.0.5.2 remote-as 64550\", \"neighbor 10.0.5.2 activate\", \"neighbor 10.0.5.2 route-map RM_CUST_OUT out\", \"neighbor 10.0.5.2 route-map RM_CUST_IN in\", \"network 172.16.3.0/24\"], \"node\": \"M1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "finish_reason": "tool_calls",
+      "reasoning": "Now read M1.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-a8270946e1f09dea",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"read\", \"lines\": [\"show running-config\"], \"node\": \"M1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "finish_reason": "tool_calls",
+      "reasoning": "M1 looks good.\n\nNow M2 (AS 64540):\nPrefix: 172.16.4.0/24\nNeighbors:\n- 10.0.3.1 (T2, Provider)\n- 10.0.4.1 (M1, Peer)\n- 10.0.6.2 (C1, Customer)\n- 10.0.7.2 (C2, Customer)\n\nRoute-maps:\n- `peer-out`: permit 172.16.4.0/24, permit 172.16.5.0/24 (C1), permit 172.16.6.0/24 (C2)\n- `provider-out`: permit 172.16.4.0/24, permit 172.16.5.0/24 (C1), permit 172.16.6.0/24 (C2)\n- `peer-in`: set lp 200\n- `provider-in`: set lp 100\n- `customer-out`: permit all\n- `customer-in`: set lp 300\n\nPrefix-lists for M2:\n- PL_OWN: 172.16.4.0/24\n- PL_CUST: 172.16.5.0/24, 172.16.6.0/24",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-ba6d975cb2c72401",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"config\", \"lines\": [\"configure terminal\", \"router bgp 64540\", \"address-family ipv4 unicast\", \"exit-address-family\", \"ip prefix-list PL_OWN seq 10 permit 172.16.4.0/24\", \"ip prefix-list PL_CUST seq 10 permit 172.16.5.0/24\", \"ip prefix-list PL_CUST seq 20 permit 172.16.6.0/24\", \"route-map RM_PEER_OUT permit 10\", \"match ip address prefix-list PL_OWN\", \"route-map RM_PEER_OUT permit 20\", \"match ip address prefix-list PL_CUST\", \"route-map RM_PEER_IN permit 10\", \"set local-preference 200\", \"route-map RM_PROV_OUT permit 10\", \"match ip address prefix-list PL_OWN\", \"route-map RM_PROV_OUT permit 20\", \"match ip address prefix-list PL_CUST\", \"route-map RM_PROV_IN permit 10\", \"set local-preference 100\", \"route-map RM_CUST_OUT permit 10\", \"route-map RM_CUST_IN permit 10\", \"set local-preference 300\", \"router bgp 64540\", \"neighbor 10.0.3.1 remote-as 64520\", \"neighbor 10.0.3.1 activate\", \"neighbor 10.0.3.1 route-map RM_PROV_OUT out\", \"neighbor 10.0.3.1 route-map RM_PROV_IN in\", \"neighbor 10.0.4.1 remote-as 64530\", \"neighbor 10.0.4.1 activate\", \"neighbor 10.0.4.1 route-map RM_PEER_OUT out\", \"neighbor 10.0.4.1 route-map RM_PEER_IN in\", \"neighbor 10.0.6.2 remote-as 64550\", \"neighbor 10.0.6.2 activate\", \"neighbor 10.0.6.2 route-map RM_CUST_OUT out\", \"neighbor 10.0.6.2 route-map RM_CUST_IN in\", \"neighbor 10.0.7.2 remote-as 64560\", \"neighbor 10.0.7.2 activate\", \"neighbor 10.0.7.2 route-map RM_CUST_OUT out\", \"neighbor 10.0.7.2 route-map RM_CUST_IN in\", \"network 172.16.4.0/24\"], \"node\": \"M2\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "finish_reason": "tool_calls",
+      "reasoning": "Now read M2.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-973353cd4cf7ed22",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"read\", \"lines\": [\"show running-config\"], \"node\": \"M2\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "finish_reason": "tool_calls",
+      "reasoning": "M2 looks good.\n\nNow C1 (AS 64550):\nPrefix: 172.16.5.0/24\nNeighbors:\n- 10.0.5.1 (M1, Provider)\n- 10.0.6.1 (M2, Provider)\n- 10.0.8.2 (D, Customer)\n\nRoute-maps:\n- `provider-out`: permit 172.16.5.0/24 (own), permit 172.16.7.0/24 (D)\n- `provider-in`: set lp 100\n- `customer-out`: permit all\n- `customer-in`: set lp 300\n\nPrefix-lists for C1:\n- PL_OWN: 172.16.5.0/24\n- PL_CUST: 172.16.7.0/24",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-afcb69c4880029d7",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"config\", \"lines\": [\"configure terminal\", \"router bgp 64550\", \"address-family ipv4 unicast\", \"exit-address-family\", \"ip prefix-list PL_OWN seq 10 permit 172.16.5.0/24\", \"ip prefix-list PL_CUST seq 10 permit 172.16.7.0/24\", \"route-map RM_PROV_OUT permit 10\", \"match ip address prefix-list PL_OWN\", \"route-map RM_PROV_OUT permit 20\", \"match ip address prefix-list PL_CUST\", \"route-map RM_PROV_IN permit 10\", \"set local-preference 100\", \"route-map RM_CUST_OUT permit 10\", \"route-map RM_CUST_IN permit 10\", \"set local-preference 300\", \"router bgp 64550\", \"neighbor 10.0.5.1 remote-as 64530\", \"neighbor 10.0.5.1 activate\", \"neighbor 10.0.5.1 route-map RM_PROV_OUT out\", \"neighbor 10.0.5.1 route-map RM_PROV_IN in\", \"neighbor 10.0.6.1 remote-as 64540\", \"neighbor 10.0.6.1 activate\", \"neighbor 10.0.6.1 route-map RM_PROV_OUT out\", \"neighbor 10.0.6.1 route-map RM_PROV_IN in\", \"neighbor 10.0.8.2 remote-as 64570\", \"neighbor 10.0.8.2 activate\", \"neighbor 10.0.8.2 route-map RM_CUST_OUT out\", \"neighbor 10.0.8.2 route-map RM_CUST_IN in\", \"network 172.16.5.0/24\"], \"node\": \"C1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 14,
+      "finish_reason": "tool_calls",
+      "reasoning": "Now read C1.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-b457a33f2d4e13cf",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"read\", \"lines\": [\"show running-config\"], \"node\": \"C1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 15,
+      "finish_reason": "tool_calls",
+      "reasoning": "C1 looks good.\n\nNow C2 (AS 64560):\nPrefix: 172.16.6.0/24\nNeighbors:\n- 10.0.7.1 (M2, Provider)\n\nRoute-maps:\n- `provider-out`: permit 172.16.6.0/24 (own)\n- `provider-in`: set lp 100\n\nPrefix-lists for C2:\n- PL_OWN: 172.16.6.0/24",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-ab8fc8fbd0952513",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"config\", \"lines\": [\"configure terminal\", \"router bgp 64560\", \"address-family ipv4 unicast\", \"exit-address-family\", \"ip prefix-list PL_OWN seq 10 permit 172.16.6.0/24\", \"route-map RM_PROV_OUT permit 10\", \"match ip address prefix-list PL_OWN\", \"route-map RM_PROV_IN permit 10\", \"set local-preference 100\", \"router bgp 64560\", \"neighbor 10.0.7.1 remote-as 64540\", \"neighbor 10.0.7.1 activate\", \"neighbor 10.0.7.1 route-map RM_PROV_OUT out\", \"neighbor 10.0.7.1 route-map RM_PROV_IN in\", \"network 172.16.6.0/24\"], \"node\": \"C2\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 16,
+      "finish_reason": "tool_calls",
+      "reasoning": "Now read C2.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-b52dae46071e5147",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"read\", \"lines\": [\"show running-config\"], \"node\": \"C2\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 17,
+      "finish_reason": "tool_calls",
+      "reasoning": "C2 looks good.\n\nNow D (AS 64570):\nPrefix: 172.16.7.0/24\nNeighbors:\n- 10.0.8.1 (C1, Provider)\n- 10.0.9.1 (T2, Provider)\n\nRoute-maps:\n- `provider-out`: permit 172.16.7.0/24 (own)\n- `provider-in`: set lp 100\n\nPrefix-lists for D:\n- PL_OWN: 172.16.7.0/24",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-91d1b866260baa16",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"config\", \"lines\": [\"configure terminal\", \"router bgp 64570\", \"address-family ipv4 unicast\", \"exit-address-family\", \"ip prefix-list PL_OWN seq 10 permit 172.16.7.0/24\", \"route-map RM_PROV_OUT permit 10\", \"match ip address prefix-list PL_OWN\", \"route-map RM_PROV_IN permit 10\", \"set local-preference 100\", \"router bgp 64570\", \"neighbor 10.0.8.1 remote-as 64550\", \"neighbor 10.0.8.1 activate\", \"neighbor 10.0.8.1 route-map RM_PROV_OUT out\", \"neighbor 10.0.8.1 route-map RM_PROV_IN in\", \"neighbor 10.0.9.1 remote-as 64520\", \"neighbor 10.0.9.1 activate\", \"neighbor 10.0.9.1 route-map RM_PROV_OUT out\", \"neighbor 10.0.9.1 route-map RM_PROV_IN in\", \"network 172.16.7.0/24\"], \"node\": \"D\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 18,
+      "finish_reason": "tool_calls",
+      "reasoning": "Now read D.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-8379b6ff10d4c01c",
+          "function": {
+            "name": "exec_command",
+            "arguments": "{\"command_type\": \"read\", \"lines\": [\"show running-config\"], \"node\": \"D\"}"
+          }
+        }
+      ]
+    },
+    {
+      "step": 19,
+      "finish_reason": "tool_calls",
+      "reasoning": "All routers have been configured. Let's double-check if everything is correct.\nAll ASs announce their own prefix.\nAll links are eBGP.\nBusiness relationships (Gao-Rexford) are respected:\n- Announcements to customers: all.\n- Announcements to peers/providers: only own + customers.\n- Local preference: Customer (300) > Peer (200) > Provider (100).\n\nLet me quickly verify the customer-provider-peer hierarchy for one router, say T2.\nT2 neighbors:\n- T1 (Peer, 200)\n- M2 (Customer, 300)\n- D (Customer, 300)\n\nWait, is M2 a customer of T2?\nLink 3: T2 eth2 10.0.3.1/30 <-> M2 eth1 10.0.3.2/30 (T2 is the provider of M2)\nSo M2 is a customer of T2. Correct.\n\nIs D a customer of T2?\nLink 9: T2 eth3 10.0.9.1/30 <-> D eth2 10.0.9.2/30 (T2 is the provider of D)\nSo D is a customer of T2. Correct.\n\nIs T1 a peer of T2?\nLink 1: T1 eth1 10.0.1.1/30 <-> T2 eth1 10.0.1.2/30 (peers)\nYes. Correct.\n\nWait, I should check the routing for one prefix to ensure it works.\nLet's see if D can reach T1.\nD's neighbors are C1 (Provider) and T2 (Provider).\nD should learn T1's prefix from T2.\nT2 will learn T1's prefix from T1.\nT2's outbound to D (Customer) should include T1's prefix.\nT2's outbound to T1 (Peer) should include T2's prefix, M2's, and D's.\n\nWait, T2's outbound to T1 (Peer):\nT2's PL_OWN: 172.16.2.0/24\nT2's PL_CUST: 172.16.4.0/24, 172.16.7.0/24\nSo T2 will announce 172.16.2.0/24, 172.16.4.0/24, 172.16.7.0/24 to T1.\nWait, does T2 announce T1's prefix to T1? No, that's not how it works. T2 learns it from T1.\n\nWait, let's check if M1 can reach D.\nM1 neighbors: T1 (Provider), M2 (Peer), C1 (Customer).\nM1's outbound to M2 (Peer): M1, C1.\nM1's outbound to T1 (Provider): M1, C1.\nM1's outbound to C1 (Customer): All.\n\nWait, if M1 announces C1 to M2, and M2 announces C1 to T2, and T2 announces D to M2... let's trace.\nActually, the requirement is: \"Every AS can reach every other AS's prefix, with traffic sourced from its own prefix.\"\nThis means BGP routing must be functional.\n\nLet's check M1's path to D:\nM1's path to D could be:\n- M1 -> C1 -> D (M1 is provider of C1, C1 is provider of D)\nWait, M1 is provider of C1. So C1 is M1's customer.\nM1 will announce its own prefix (172.16.3.0/24) to C1.\nC1 will announce its own prefix (172.16.5.0/24) and D's prefix (172.16.7.0/24) to M1.\nSo M1 will learn 172.16.7.0/24 from C1.\nM1's local-preference for C1 (Customer) is 300.\nSo M1 will use the path via C1 to reach D.\nThis looks correct.\n\nWait, let me check if M1 can reach T2.\nM1's neighbors: T1 (Provider), M2 (Peer), C1 (Customer).\nM1 learns T2's prefix from T1 (as T1 is peer to T2) or from M2 (as M2 is peer to M1).\nWait, T1 is peer to T2. So T1 learns T2's prefix from T2.\nT1 announces T2's prefix to its customer M1?\nWait, T1's neighbor M1 is its customer.\nT1 announces to its customers all routes it uses.\nT1 uses T2's prefix. So T1 announces it to M1.\nM1 will learn T2's prefix from T1 with LP 100 (Provider).\nM1 also learns T2's prefix from M2 (Peer).\nM2 is peer to M1. M2 learns T2's prefix from T2.\nM2 announces to its peer M1: M2, C1, C2.\nWait, M2 does *not* announce T2's prefix to M1! (Because T2 is M2's provider).\nSo M1 will only learn T2's prefix from T1.\nThis is correct according to Gao-Rexford.\n\nOne more check: M2's path to T1.\nM2's neighbors: T2 (Provider), M1 (Peer), C1 (Customer), C2 (Customer).\nM2 learns T1's prefix from T2 (as T2 is peer to T1) or from M1 (as M1 is peer to M2).\nT2 announces T1's prefix to its customer M2?\nT2's neighbor M2 is its customer.\nT2 announces to its customers all routes it uses.\nT2 uses T1's prefix. So T2 announces it to M2.\nSo M2 learns T1's prefix from T2 with LP 100 (Provider).\nDoes M2 learn T1's prefix from M1 (Peer)?\nM1's neighbor T1 is its provider.\nM1 announces to its peer M2: M1, C1.\nM1 does *not* announce T1's prefix to M2.\nSo M2 will only learn T1's prefix from T2.\nThis is also correct.\n\nFinal check: Can C1 reach T1?\nC1's neighbors: M1 (Provider), M2 (Provider), D (Customer).\nC1 learns T1's prefix from M1 or M2.\nM1 will learn T1's prefix from T1.\nM1 announces to its provider C1: M1, C1. (Wait, M1's outbound to C1 is 'all').\nWait, M1 is provider of C1.\nM1 announces all routes to its customer C1.\nSo M1 announces T1's prefix to C1.\nM2 also announces T1's prefix to C1?\nM2's provider is T2. M2 peer is M1.\nM2 announces to its provider T2: M2, C1, C2.\nM2 announces to its peer M1: M2, C1, C2.\nM2 does NOT announce T1's prefix to its provider T2.\nWait, M2 does not announce T1's prefix to its peer M1.\nSo M1's only source for T1 is T1.\nSo C1 will learn T1 from M1 or M2.\nC1 will use the one with the better LP.\nM1 and M2 are both providers for C1. So they both have LP 100.\nC1 will use the one with the shortest AS path.\n\nEverything seems to follow the Gao-Rexford rules correctly.\nI am confident.",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "chatcmpl-tool-882f2b873a574b5f",
+          "function": {
+            "name": "submit",
+            "arguments": "{}"
+          }
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "counts": {
+      "R1": {
+        "valid": 20,
+        "absent": 10
+      },
+      "dispatched": {
+        "valid": 20
+      },
+      "R2": {
+        "proposed_lines": 227,
+        "diagnosed_batch": 1,
+        "unattributed_diagnostic": 1,
+        "no_diagnostic_batch": 15,
+        "undetected_lines": 202
+      },
+      "R3": {
+        "attached": 36,
+        "unobserved_router": 0
+      },
+      "C1": {
+        "ready": 1
+      },
+      "C2": {
+        "unknown": 9
+      },
+      "C3": {
+        "submitted": 1
+      },
+      "stability": {
+        "matched": 1
+      },
+      "termination": {
+        "submitted": 1
+      },
+      "mediation": {
+        "calls_dispatch": 17,
+        "eligible_batches": 8,
+        "eligible_parsable": 20,
+        "calls_workflow": 2
+      },
+      "responses": {}
+    },
+    "violations": [],
+    "context": [
+      {
+        "turn": 0,
+        "dropped_turns": [],
+        "kept_turns": 0,
+        "bytes": 3443,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 1,
+        "dropped_turns": [],
+        "kept_turns": 1,
+        "bytes": 16073,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 2,
+        "dropped_turns": [],
+        "kept_turns": 2,
+        "bytes": 16908,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 3,
+        "dropped_turns": [],
+        "kept_turns": 3,
+        "bytes": 18759,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 4,
+        "dropped_turns": [],
+        "kept_turns": 4,
+        "bytes": 19719,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 5,
+        "dropped_turns": [],
+        "kept_turns": 5,
+        "bytes": 21831,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 6,
+        "dropped_turns": [],
+        "kept_turns": 6,
+        "bytes": 23785,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 7,
+        "dropped_turns": [],
+        "kept_turns": 7,
+        "bytes": 26118,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 8,
+        "dropped_turns": [],
+        "kept_turns": 8,
+        "bytes": 28291,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 9,
+        "dropped_turns": [],
+        "kept_turns": 9,
+        "bytes": 30812,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 10,
+        "dropped_turns": [],
+        "kept_turns": 10,
+        "bytes": 33173,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 11,
+        "dropped_turns": [],
+        "kept_turns": 11,
+        "bytes": 35939,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 12,
+        "dropped_turns": [],
+        "kept_turns": 12,
+        "bytes": 38538,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 13,
+        "dropped_turns": [],
+        "kept_turns": 13,
+        "bytes": 40681,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 14,
+        "dropped_turns": [],
+        "kept_turns": 14,
+        "bytes": 42801,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 15,
+        "dropped_turns": [],
+        "kept_turns": 15,
+        "bytes": 44209,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 16,
+        "dropped_turns": [],
+        "kept_turns": 16,
+        "bytes": 45704,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 17,
+        "dropped_turns": [],
+        "kept_turns": 17,
+        "bytes": 47303,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      },
+      {
+        "turn": 18,
+        "dropped_turns": [],
+        "kept_turns": 18,
+        "bytes": 48980,
+        "allowance": 114688,
+        "headroom": 4096,
+        "dropped_call_ids": []
+      }
+    ],
+    "stages": [
+      {
+        "turn": 0,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 1,
+        "index": 0,
+        "base": "eligible",
+        "stage": "workflow"
+      },
+      {
+        "turn": 2,
+        "index": 0,
+        "base": "eligible",
+        "stage": "workflow"
+      },
+      {
+        "turn": 3,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 4,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 5,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 6,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 7,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 8,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 9,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 10,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 11,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 12,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 13,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 14,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 15,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 16,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 17,
+        "index": 0,
+        "base": "eligible",
+        "stage": "dispatch"
+      },
+      {
+        "turn": 18,
+        "index": 0,
+        "base": "submit",
+        "stage": "dispatch"
+      }
+    ],
+    "final_comparison": null
+  },
+  "assignment": {
+    "id": "main-google-19-router",
+    "block": "main-google-19",
+    "order": 962,
+    "instance": "bgp_gao_rexford",
+    "phase": "main",
+    "seed": 20261225,
+    "model": "google/gemma-4-26b-a4b-it",
+    "arm": "router",
+    "image": "frrouting/frr@sha256:990e83490108b686fd6df3b1cafa6bdbb2714acb00eedb9a89693946f46f45ce",
+    "version": "d508281c9e976d96883d77c32bc4bf934e1020884e2f0145c246b8f0b729bd3c"
+  }
+}

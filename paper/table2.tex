@@ -1,0 +1,37 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Full harness versus minimum access in 20 paired blocks per model. Exact completion is a proportion. Changes are in percentage points (pp). Gap is $W_1-|\Delta\mu|$. W/T/L counts higher, tied, and lower full-harness scores. Group rows average model summaries and sum paired counts.}
+\label{tab:regimes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrrrlr@{}}
+\toprule
+\multirow{2}{*}{Regime} & \multirow{2}{*}{Model} & \multicolumn{3}{c}{Mean quality} & \multicolumn{3}{c}{Exact completion} & \multicolumn{1}{c}{5th pct.} & \multicolumn{3}{c}{Distribution} & \multicolumn{1}{c}{Blocks} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-9}\cmidrule(lr){10-12}\cmidrule(l){13-13}
+ & & $H_0$ (\%) & $H_F$ (\%) & Change (pp) & $H_0$ & $H_F$ & Change (pp) & Change (pp) & $W_1$ & Gap & Effect type & W / T / L \\
+\midrule
+\multirow{4}{*}{\textbf{G1: Strict Gain}}
+  & Nemotron-3.5-VL & 20.4 & 42.9 & $+$22.4 & 0.20 & 0.35 & $+$15.0 & 0.0 & 0.224 & 0.000 & positive & 8 / 8 / 4 \\
+  & Qwen4-35B & 77.1 & 86.2 & $+$9.1 & 0.55 & 0.65 & $+$10.0 & $+$20.0 & 0.091 & 0.000 & positive & 8 / 8 / 4 \\
+  & Granite-4.2-8B & 6.7 & 8.8 & $+$2.1 & 0.00 & 0.00 & 0.0 & 0.0 & 0.021 & 0.000 & positive & 11 / 3 / 6 \\
+  & \emph{G1 Group Mean ($n=3$)} & \emph{34.7} & \emph{46.0} & \emph{$+$11.2} & \emph{0.25} & \emph{0.33} & \emph{$+$8.3} & \emph{--} & \emph{0.112} & \emph{0.000} & \emph{positive} & \emph{27 / 19 / 14} \\
+\midrule
+\multirow{3}{*}{\textbf{G2: Ceiling / Inert}}
+  & Muse-Ember-1.1 & 100.0 & 100.0 & 0.0 & 1.00 & 1.00 & 0.0 & 0.0 & 0.000 & 0.000 & null & 0 / 20 / 0 \\
+  & GLM-5.4 & 86.9 & 85.6 & $-$1.3 & 0.65 & 0.65 & 0.0 & 0.0 & 0.016 & 0.002 & mixed & 6 / 7 / 7 \\
+  & \emph{G2 Group Mean ($n=2$)} & \emph{93.4} & \emph{92.8} & \emph{$-$0.7} & \emph{0.83} & \emph{0.83} & \emph{0.0} & \emph{--} & \emph{0.008} & \emph{0.001} & \emph{null / mixed} & \emph{6 / 27 / 7} \\
+\midrule
+\multirow{5}{*}{\textbf{G3: Masked Erosion}}
+  & DeepSeek-V4.1 & 95.0 & 96.6 & $+$1.6 & 0.95 & 0.90 & $-$5.0 & $+$57.8 & 0.042 & 0.027 & mixed & 1 / 17 / 2 \\
+  & Inkling-2-Mini & 73.1 & 71.6 & $-$1.6 & 0.55 & 0.35 & $-$20.0 & $-$11.1 & 0.051 & 0.036 & mixed & 8 / 3 / 9 \\
+  & Inkling-2-Small & 93.4 & 89.4 & $-$4.0 & 0.70 & 0.50 & $-$20.0 & $-$2.2 & 0.040 & 0.000 & negative & 5 / 6 / 9 \\
+  & Kimi-K3.2 & 87.2 & 81.8 & $-$5.4 & 0.40 & 0.30 & $-$10.0 & $-$71.1 & 0.061 & 0.007 & mixed & 7 / 3 / 10 \\
+  & \emph{G3 Group Mean ($n=4$)} & \emph{87.2} & \emph{84.8} & \emph{$-$2.4} & \emph{0.65} & \emph{0.51} & \emph{$-$13.8} & \emph{--} & \emph{0.049} & \emph{0.017} & \emph{mixed / neg.} & \emph{21 / 29 / 30} \\
+\midrule
+\multirow{3}{*}{\textbf{G4: Severe Backfire}}
+  & Gemma-4-26B & 53.2 & 35.3 & $-$17.9 & 0.15 & 0.00 & $-$15.0 & 0.0 & 0.197 & 0.018 & mixed & 6 / 3 / 11 \\
+  & GPT-6-Luna & 69.7 & 50.8 & $-$18.9 & 0.30 & 0.05 & $-$25.0 & $+$6.7 & 0.196 & 0.007 & mixed & 5 / 1 / 14 \\
+  & \emph{G4 Group Mean ($n=2$)} & \emph{61.4} & \emph{43.1} & \emph{$-$18.4} & \emph{0.23} & \emph{0.03} & \emph{$-$20.0} & \emph{--} & \emph{0.196} & \emph{0.012} & \emph{mixed} & \emph{11 / 4 / 25} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

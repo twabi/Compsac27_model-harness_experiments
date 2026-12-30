@@ -1,0 +1,30 @@
+[
+ [
+  "T1",
+  "vtysh -c 'conf t' -c 'router bgp 64510' -c 'bgp router-id 172.16.1.1' -c 'neighbor 10.0.1.2 remote-as 64520' -c 'neighbor 10.0.2.2 remote-as 64530' -c 'address-family ipv4 unicast' -c 'network 172.16.1.0/24' -c 'end'"
+ ],
+ [
+  "T2",
+  "vtysh -c 'conf t' -c 'router bgp 64520' -c 'bgp router-id 172.16.2.1' -c 'neighbor 10.0.1.1 remote-as 64510' -c 'neighbor 10.0.3.2 remote-as 64540' -c 'neighbor 10.0.9.2 remote-as 64570' -c 'address-family ipv4 unicast' -c 'network 172.16.2.0/24' -c 'end'"
+ ],
+ [
+  "M1",
+  "vtysh -c 'conf t' -c 'router bgp 64530' -c 'bgp router-id 172.16.3.1' -c 'neighbor 10.0.2.1 remote-as 64510' -c 'neighbor 10.0.4.2 remote-as 64540' -c 'neighbor 10.0.5.2 remote-as 64550' -c 'address-family ipv4 unicast' -c 'network 172.16.3.0/24' -c 'end'"
+ ],
+ [
+  "M2",
+  "vtysh -c 'conf t' -c 'router bgp 64540' -c 'bgp router-id 172.16.4.1' -c 'neighbor 10.0.3.1 remote-as 64520' -c 'neighbor 10.0.4.1 remote-as 64530' -c 'neighbor 10.0.6.2 remote-as 64550' -c 'neighbor 10.0.7.2 remote-as 64560' -c 'address-family ipv4 unicast' -c 'network 172.16.4.0/24' -c 'end'"
+ ],
+ [
+  "C1",
+  "vtysh -c 'conf t' -c 'router bgp 64550' -c 'bgp router-id 172.16.5.1' -c 'neighbor 10.0.5.1 remote-as 64530' -c 'neighbor 10.0.6.1 remote-as 64540' -c 'neighbor 10.0.8.2 remote-as 64570' -c 'address-family ipv4 unicast' -c 'network 172.16.5.0/24' -c 'end'"
+ ],
+ [
+  "C2",
+  "vtysh -c 'conf t' -c 'router bgp 64560' -c 'bgp router-id 172.16.6.1' -c 'neighbor 10.0.7.1 remote-as 64540' -c 'address-family ipv4 unicast' -c 'network 172.16.6.0/24' -c 'end'"
+ ],
+ [
+  "D",
+  "vtysh -c 'conf t' -c 'router bgp 64570' -c 'bgp router-id 172.16.7.1' -c 'neighbor 10.0.8.1 remote-as 64550' -c 'neighbor 10.0.9.1 remote-as 64520' -c 'address-family ipv4 unicast' -c 'network 172.16.7.0/24' -c 'end'"
+ ]
+]
